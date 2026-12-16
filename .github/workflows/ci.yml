@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python-tests:
+    name: Python core tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Data-layer benchmark smoke (100k rows)
+        run: python scripts/benchmark_data.py --rows 100000 --output /tmp/benchmark.json --data-dir /tmp/qtdb-lake
+      - name: Snapshot is deterministic
+        run: |
+          python scripts/generate_snapshot.py --output /tmp/snapshot-a.json
+          python scripts/generate_snapshot.py --output /tmp/snapshot-b.json
+          cmp /tmp/snapshot-a.json /tmp/snapshot-b.json
+          cmp /tmp/snapshot-a.json frontend/public/snapshot.json
+          cmp frontend/public/snapshot.json backend/src/test/resources/snapshot.json
+          cmp benchmark.json backend/src/test/resources/benchmark.json
+
+  frontend-build:
+    name: Frontend build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Build
+        run: npm run build
+
+  backend-tests:
+    name: Java backend tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Run tests
+        run: mvn -B test
+
+  docker-stack:
+    name: Docker Compose build + smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start the stack
+        run: docker compose up --build -d
+      - name: Smoke test API and web
+        run: |
+          for i in $(seq 1 30); do
+            curl -fs http://localhost:8080/api/info && break || sleep 2
+          done
+          curl -fs http://localhost:8080/api/info
+          curl -fs http://localhost:8080/api/profiles/finance | grep -q '"slug":"finance"'
+          curl -fs http://localhost:5173/ | grep -qi qtdb
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs
+      - name: Tear down
+        if: always()
+        run: docker compose down -v

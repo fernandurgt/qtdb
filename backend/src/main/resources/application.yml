@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: qtdb-api
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+qtdb:
+  # Artefacts produced by the Python core (batch pipeline). Read-only.
+  snapshot-path: ${QTDB_SNAPSHOT_PATH:../frontend/public/snapshot.json}
+  benchmark-path: ${QTDB_BENCHMARK_PATH:../benchmark.json}
+  # Comma-separated allowlist; empty = same-origin only.
+  cors-allowed-origins: ${QTDB_CORS_ORIGINS:}
+  rate-limit-per-minute: ${QTDB_RATE_LIMIT:120}

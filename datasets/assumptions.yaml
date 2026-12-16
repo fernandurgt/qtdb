@@ -1,0 +1,70 @@
+# qtdb: auditable assumptions (SIMULATED / illustrative values).
+# No financial constant lives in source code: edit here.
+# These assumptions are NOT forecasts; they are declared parameters of a decision model.
+
+simulation:
+  iterations: 10000
+  seed: 42
+
+# FAIR vulnerability (probability that the threat defeats the control).
+# vuln = base + sum(severity weights of findings), capped.
+vulnerability:
+  base: 0.05
+  cap: 0.60
+  severity_weight:
+    critical: 0.25
+    high: 0.15
+    medium: 0.08
+    low: 0.03
+
+# Mosca theorem horizon Z (years until a cryptographically relevant
+# quantum computer). Illustrative scenarios, NOT a forecast.
+mosca_scenarios:
+  optimistic: 20      # late quantum adversary (defender's view)
+  base: 15
+  conservative: 10   # early quantum adversary
+
+# Reference sanction caps (used as the upper bound of regulatory loss).
+#   GDPR (Art. 83.5): up to EUR 20M or 4% of global annual revenue, whichever is higher.
+#   NIS2 (Art. 34): essential entities up to EUR 10M or 2%; important up to EUR 7M or 1.4%.
+#   DORA: sanctions set by competent authorities, no single percentage cap; not modelled.
+regulatory_caps:
+  gdpr:            {fixed_eur: 20000000, pct_revenue: 0.04}
+  nis2_essential:  {fixed_eur: 10000000, pct_revenue: 0.02}
+  nis2_important:  {fixed_eur: 7000000,  pct_revenue: 0.014}
+
+# Triangular distributions {min, mode, max}.
+#   tef: threat events per year capable of causing loss
+#   response_cost_eur / churn_cac_eur: losses per event (EUR)
+#   downtime_hours x hourly_downtime_cost_eur: operational downtime
+#   regulatory_fraction: fraction of the regulatory cap actually applied
+profiles:
+  "Financial Institution":
+    annual_revenue_eur: 3000000000
+    regimes: [gdpr, nis2_essential]
+    tef: {min: 0.2, mode: 0.6, max: 1.5}
+    response_cost_eur: {min: 150000, mode: 600000, max: 2500000}
+    downtime_hours: {min: 2, mode: 8, max: 48}
+    hourly_downtime_cost_eur: 250000
+    churn_cac_eur: {min: 200000, mode: 1000000, max: 6000000}
+    regulatory_fraction: {min: 0.0, mode: 0.01, max: 0.10}
+
+  "Hospital & Healthcare Group":
+    annual_revenue_eur: 800000000
+    regimes: [gdpr, nis2_essential]
+    tef: {min: 0.3, mode: 0.8, max: 1.8}
+    response_cost_eur: {min: 100000, mode: 400000, max: 1500000}
+    downtime_hours: {min: 4, mode: 24, max: 120}
+    hourly_downtime_cost_eur: 60000
+    churn_cac_eur: {min: 50000, mode: 300000, max: 2000000}
+    regulatory_fraction: {min: 0.0, mode: 0.02, max: 0.15}
+
+  "Multinational & Logistics":
+    annual_revenue_eur: 6000000000
+    regimes: [gdpr, nis2_important]
+    tef: {min: 0.2, mode: 0.5, max: 1.4}
+    response_cost_eur: {min: 200000, mode: 700000, max: 3000000}
+    downtime_hours: {min: 4, mode: 16, max: 96}
+    hourly_downtime_cost_eur: 180000
+    churn_cac_eur: {min: 300000, mode: 1500000, max: 8000000}
+    regulatory_fraction: {min: 0.0, mode: 0.005, max: 0.06}

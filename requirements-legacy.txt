@@ -1,0 +1,5 @@
+# Legacy Streamlit dashboard only. Not used by core/data/frontend/API,
+# not part of the SBOM scope (see README). Install explicitly:
+#   pip install -r requirements-legacy.txt
+streamlit>=1.50
+plotly>=5.18

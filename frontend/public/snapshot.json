@@ -1,0 +1,3486 @@
+{
+  "qtdb_version": "0.4.0",
+  "rule_version": "2026.1",
+  "generated_at": "2026-12-16T00:00:00+00:00",
+  "data_label": "SIMULATED",
+  "disclaimer": "Simulated data. Estimates are decision models based on declared assumptions (datasets/assumptions.yaml), not predictions, measurements of a real estate, or formal compliance assessments.",
+  "assumptions": {
+    "simulation": {
+      "iterations": 10000,
+      "seed": 42
+    },
+    "vulnerability": {
+      "base": 0.05,
+      "cap": 0.6,
+      "severity_weight": {
+        "critical": 0.25,
+        "high": 0.15,
+        "medium": 0.08,
+        "low": 0.03
+      }
+    },
+    "mosca_scenarios_years": {
+      "optimistic": 20,
+      "base": 15,
+      "conservative": 10
+    },
+    "regulatory_caps": {
+      "gdpr": {
+        "fixed_eur": 20000000,
+        "pct_revenue": 0.04
+      },
+      "nis2_essential": {
+        "fixed_eur": 10000000,
+        "pct_revenue": 0.02
+      },
+      "nis2_important": {
+        "fixed_eur": 7000000,
+        "pct_revenue": 0.014
+      }
+    },
+    "source": "datasets/assumptions.yaml"
+  },
+  "profiles": [
+    {
+      "slug": "finance",
+      "name": "Financial Institution",
+      "data_label": "SIMULATED",
+      "databases": 4,
+      "inventory": [
+        {
+          "db_id": "FIN-01",
+          "db_name": "Oracle_Core_Banking",
+          "engine": "Oracle",
+          "tls_version": "TLSv1.2",
+          "cipher_suite": "ECDHE-RSA-AES256-GCM-SHA384",
+          "key_algorithm": "RSA",
+          "key_size": 2048,
+          "pq_status": "classical_vulnerable",
+          "retention_years_x": 15,
+          "migration_years_y": 4,
+          "criticality": 5
+        },
+        {
+          "db_id": "FIN-02",
+          "db_name": "PostgreSQL_Payments",
+          "engine": "PostgreSQL",
+          "tls_version": "TLSv1.2",
+          "cipher_suite": "ECDHE-RSA-AES128-GCM-SHA256",
+          "key_algorithm": "RSA",
+          "key_size": 2048,
+          "pq_status": "classical_vulnerable",
+          "retention_years_x": 12,
+          "migration_years_y": 3,
+          "criticality": 5
+        },
+        {
+          "db_id": "FIN-03",
+          "db_name": "Snowflake_CRM_Credit",
+          "engine": "Snowflake",
+          "tls_version": "TLSv1.3",
+          "cipher_suite": "TLS_AES_256_GCM_SHA384",
+          "key_algorithm": "ECDSA",
+          "key_size": 256,
+          "pq_status": "classical_vulnerable",
+          "retention_years_x": 10,
+          "migration_years_y": 2,
+          "criticality": 4
+        },
+        {
+          "db_id": "FIN-04",
+          "db_name": "MongoDB_Digital_Channels",
+          "engine": "MongoDB",
+          "tls_version": "TLSv1.0",
+          "cipher_suite": "AES256-SHA",
+          "key_algorithm": "RSA",
+          "key_size": 2048,
+          "pq_status": "classical_vulnerable",
+          "retention_years_x": 7,
+          "migration_years_y": 2,
+          "criticality": 3
+        }
+      ],
+      "mosca": {
+        "scenarios_years": {
+          "optimistic": 20.0,
+          "base": 15.0,
+          "conservative": 10.0
+        },
+        "at_risk": {
+          "optimistic": 0,
+          "base": 1,
+          "conservative": 3
+        },
+        "assets": [
+          {
+            "db_id": "FIN-01",
+            "db_name": "Oracle_Core_Banking",
+            "engine": "Oracle",
+            "tls_version": "TLSv1.2",
+            "cipher_suite": "ECDHE-RSA-AES256-GCM-SHA384",
+            "key_algorithm": "RSA",
+            "key_size": 2048,
+            "pq_status": "classical_vulnerable",
+            "retention_years_x": 15,
+            "migration_years_y": 4,
+            "criticality": 5,
+            "total_xy": 19,
+            "slack_optimistic": 1.0,
+            "at_risk_optimistic": false,
+            "slack_base": -4.0,
+            "at_risk_base": true,
+            "slack_conservative": -9.0,
+            "at_risk_conservative": true
+          },
+          {
+            "db_id": "FIN-02",
+            "db_name": "PostgreSQL_Payments",
+            "engine": "PostgreSQL",
+            "tls_version": "TLSv1.2",
+            "cipher_suite": "ECDHE-RSA-AES128-GCM-SHA256",
+            "key_algorithm": "RSA",
+            "key_size": 2048,
+            "pq_status": "classical_vulnerable",
+            "retention_years_x": 12,
+            "migration_years_y": 3,
+            "criticality": 5,
+            "total_xy": 15,
+            "slack_optimistic": 5.0,
+            "at_risk_optimistic": false,
+            "slack_base": 0.0,
+            "at_risk_base": false,
+            "slack_conservative": -5.0,
+            "at_risk_conservative": true
+          },
+          {
+            "db_id": "FIN-03",
+            "db_name": "Snowflake_CRM_Credit",
+            "engine": "Snowflake",
+            "tls_version": "TLSv1.3",
+            "cipher_suite": "TLS_AES_256_GCM_SHA384",
+            "key_algorithm": "ECDSA",
+            "key_size": 256,
+            "pq_status": "classical_vulnerable",
+            "retention_years_x": 10,
+            "migration_years_y": 2,
+            "criticality": 4,
+            "total_xy": 12,
+            "slack_optimistic": 8.0,
+            "at_risk_optimistic": false,
+            "slack_base": 3.0,
+            "at_risk_base": false,
+            "slack_conservative": -2.0,
+            "at_risk_conservative": true
+          },
+          {
+            "db_id": "FIN-04",
+            "db_name": "MongoDB_Digital_Channels",
+            "engine": "MongoDB",
+            "tls_version": "TLSv1.0",
+            "cipher_suite": "AES256-SHA",
+            "key_algorithm": "RSA",
+            "key_size": 2048,
+            "pq_status": "classical_vulnerable",
+            "retention_years_x": 7,
+            "migration_years_y": 2,
+            "criticality": 3,
+            "total_xy": 9,
+            "slack_optimistic": 11.0,
+            "at_risk_optimistic": false,
+            "slack_base": 6.0,
+            "at_risk_base": false,
+            "slack_conservative": 1.0,
+            "at_risk_conservative": false
+          }
+        ]
+      },
+      "findings": [
+        {
+          "finding_id": "FIN-04-QTDB-NET-003",
+          "db_id": "FIN-04",
+          "db_name": "MongoDB_Digital_Channels",
+          "engine": "MongoDB",
+          "rule_id": "QTDB-NET-003",
+          "title": "Public network exposure (0.0.0.0/0)",
+          "severity": "critical",
+          "cis_ref": "CIS Benchmark: Network access / listener binding",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(g)"
+            ],
+            "DORA": [
+              "Art.9(4)(c)"
+            ],
+            "GDPR": [
+              "Art.32(1)(b)"
+            ],
+            "ISO27001": [
+              "A.8.20",
+              "A.8.21"
+            ]
+          },
+          "observed_value": "public_exposure=True",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "b734e7e3d5675fa49c9c84370150fab6b95a18873ffc0f077db85e72bbe62eb6",
+          "remediation_sql": "# mongod.conf\nnet:\n  bindIp: 127.0.0.1,<internal_ip>",
+          "effort_days": 0.5
+        },
+        {
+          "finding_id": "FIN-01-QTDB-PRIV-005",
+          "db_id": "FIN-01",
+          "db_name": "Oracle_Core_Banking",
+          "engine": "Oracle",
+          "rule_id": "QTDB-PRIV-005",
+          "title": "Excessive privileges (SUPERUSER/DBA/sysadmin)",
+          "severity": "high",
+          "cis_ref": "CIS Benchmark: Authorization / least privilege",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(i)"
+            ],
+            "DORA": [
+              "Art.9(4)(c)"
+            ],
+            "GDPR": [
+              "Art.32(1)(b)"
+            ],
+            "ISO27001": [
+              "A.8.2",
+              "A.8.3"
+            ]
+          },
+          "observed_value": "excessive_privileges=True",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "e6366c81e20ae3b9c2414c71dfc4673b249a990f7347e69ea7d214b13f5d2746",
+          "remediation_sql": "SELECT grantee FROM dba_role_privs WHERE granted_role = 'DBA';\nREVOKE DBA FROM <user>;\nGRANT CREATE SESSION TO <user>;",
+          "effort_days": 1.0
+        },
+        {
+          "finding_id": "FIN-02-QTDB-ENC-002",
+          "db_id": "FIN-02",
+          "db_name": "PostgreSQL_Payments",
+          "engine": "PostgreSQL",
+          "rule_id": "QTDB-ENC-002",
+          "title": "Encryption at rest (TDE) disabled",
+          "severity": "high",
+          "cis_ref": "CIS Benchmark: Encryption at rest / TDE",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(h)"
+            ],
+            "DORA": [
+              "Art.9(4)(d)"
+            ],
+            "GDPR": [
+              "Art.32(1)(a)"
+            ],
+            "ISO27001": [
+              "A.8.24"
+            ]
+          },
+          "observed_value": "tde_enabled=False",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "d6a2b3cf4010a5d1f3e62aa16695a0bd3e20d38f662fae0886583ee0c9c75eb1",
+          "remediation_sql": "-- PostgreSQL has no native TDE.\n-- Options: volume encryption (LUKS/EBS+KMS) or a distribution with TDE.\nSHOW data_directory; -- identify the volume to encrypt",
+          "effort_days": 3.0
+        },
+        {
+          "finding_id": "FIN-02-QTDB-PRIV-005",
+          "db_id": "FIN-02",
+          "db_name": "PostgreSQL_Payments",
+          "engine": "PostgreSQL",
+          "rule_id": "QTDB-PRIV-005",
+          "title": "Excessive privileges (SUPERUSER/DBA/sysadmin)",
+          "severity": "high",
+          "cis_ref": "CIS Benchmark: Authorization / least privilege",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(i)"
+            ],
+            "DORA": [
+              "Art.9(4)(c)"
+            ],
+            "GDPR": [
+              "Art.32(1)(b)"
+            ],
+            "ISO27001": [
+              "A.8.2",
+              "A.8.3"
+            ]
+          },
+          "observed_value": "excessive_privileges=True",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "7c8ab6b0a46cef7bb663d528a150abfe5a84e7628296b559f0b0bb826c604429",
+          "remediation_sql": "SELECT rolname FROM pg_roles WHERE rolsuper AND rolname <> 'postgres';\nALTER ROLE <app_role> NOSUPERUSER NOCREATEDB NOCREATEROLE;\nREVOKE ALL ON SCHEMA public FROM PUBLIC;",
+          "effort_days": 1.0
+        },
+        {
+          "finding_id": "FIN-04-QTDB-TLS-001",
+          "db_id": "FIN-04",
+          "db_name": "MongoDB_Digital_Channels",
+          "engine": "MongoDB",
+          "rule_id": "QTDB-TLS-001",
+          "title": "Legacy TLS enabled (below 1.2)",
+          "severity": "high",
+          "cis_ref": "CIS Benchmark: Encryption in transit (minimum TLS 1.2)",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(h)"
+            ],
+            "DORA": [
+              "Art.9(4)(d)"
+            ],
+            "GDPR": [
+              "Art.32(1)(a)"
+            ],
+            "ISO27001": [
+              "A.8.24",
+              "A.8.20"
+            ]
+          },
+          "observed_value": "tls_version=TLSv1.0",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "2cf07865f7b38f77ca42fd41c8a758495a2db5f1eacaae69f78c045f4630d8d7",
+          "remediation_sql": "# mongod.conf (MongoDB_Digital_Channels)\nnet:\n  tls:\n    mode: requireTLS\n    disabledProtocols: TLS1_0,TLS1_1",
+          "effort_days": 1.0
+        },
+        {
+          "finding_id": "FIN-04-QTDB-ENC-002",
+          "db_id": "FIN-04",
+          "db_name": "MongoDB_Digital_Channels",
+          "engine": "MongoDB",
+          "rule_id": "QTDB-ENC-002",
+          "title": "Encryption at rest (TDE) disabled",
+          "severity": "high",
+          "cis_ref": "CIS Benchmark: Encryption at rest / TDE",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(h)"
+            ],
+            "DORA": [
+              "Art.9(4)(d)"
+            ],
+            "GDPR": [
+              "Art.32(1)(a)"
+            ],
+            "ISO27001": [
+              "A.8.24"
+            ]
+          },
+          "observed_value": "tde_enabled=False",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "61135c55d27c9ac87f593f0308bab42e178f6d11829e1ecc3374446b03a2f1c0",
+          "remediation_sql": "# mongod.conf (Enterprise)\nsecurity:\n  enableEncryption: true\n  kmipServerName: <host_kms>",
+          "effort_days": 3.0
+        },
+        {
+          "finding_id": "FIN-02-QTDB-AUTH-004",
+          "db_id": "FIN-02",
+          "db_name": "PostgreSQL_Payments",
+          "engine": "PostgreSQL",
+          "rule_id": "QTDB-AUTH-004",
+          "title": "Weak password hashes (MD5/SHA-1/SCRAM-SHA-1)",
+          "severity": "medium",
+          "cis_ref": "CIS Benchmark: Authentication / password hashing",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(i)"
+            ],
+            "DORA": [
+              "Art.9(4)(d)"
+            ],
+            "GDPR": [
+              "Art.32(1)(b)"
+            ],
+            "ISO27001": [
+              "A.8.5"
+            ]
+          },
+          "observed_value": "weak_password_hashes=True",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "68f9876fb2502f85bcabd99a076e7e68445b1ce67f5911c90a18b7c60065f26e",
+          "remediation_sql": "ALTER SYSTEM SET password_encryption = 'scram-sha-256';\nSELECT pg_reload_conf();\n-- Reset legacy passwords (md5): ALTER ROLE <role> PASSWORD '<new_password>';",
+          "effort_days": 1.5
+        },
+        {
+          "finding_id": "FIN-04-QTDB-AUTH-004",
+          "db_id": "FIN-04",
+          "db_name": "MongoDB_Digital_Channels",
+          "engine": "MongoDB",
+          "rule_id": "QTDB-AUTH-004",
+          "title": "Weak password hashes (MD5/SHA-1/SCRAM-SHA-1)",
+          "severity": "medium",
+          "cis_ref": "CIS Benchmark: Authentication / password hashing",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(i)"
+            ],
+            "DORA": [
+              "Art.9(4)(d)"
+            ],
+            "GDPR": [
+              "Art.32(1)(b)"
+            ],
+            "ISO27001": [
+              "A.8.5"
+            ]
+          },
+          "observed_value": "weak_password_hashes=True",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "6dde0b2226204653846d80021c9f6e6209f97a273df5e861346f12681e8e872e",
+          "remediation_sql": "db.adminCommand({ setParameter: 1, authenticationMechanisms: [\"SCRAM-SHA-256\"] });\n// Recreate legacy users with the SCRAM-SHA-256 mechanism.",
+          "effort_days": 1.5
+        }
+      ],
+      "severity_counts": {
+        "critical": 1,
+        "high": 5,
+        "medium": 2,
+        "low": 0
+      },
+      "risk": {
+        "iterations": 10000,
+        "seed": 42,
+        "total_now": {
+          "p10": 6672319.15,
+          "p50": 9796226.86,
+          "p90": 13896280.82,
+          "mean": 10079498.45
+        },
+        "total_remediated": {
+          "p10": 1163983.98,
+          "p50": 1622432.94,
+          "p90": 2212248.55,
+          "mean": 1662491.11
+        },
+        "per_database": [
+          {
+            "db_id": "FIN-01",
+            "db_name": "Oracle_Core_Banking",
+            "ale_p10": 895777.85,
+            "ale_p50": 1796171.46,
+            "ale_p90": 3239026.61,
+            "ale_mean": 1961838.61,
+            "vulnerability": 0.2,
+            "lef_p50": 0.15
+          },
+          {
+            "db_id": "FIN-02",
+            "db_name": "PostgreSQL_Payments",
+            "ale_p10": 1907875.45,
+            "ale_p50": 3810519.68,
+            "ale_p90": 7083292.57,
+            "ale_mean": 4219326.47,
+            "vulnerability": 0.43,
+            "lef_p50": 0.32
+          },
+          {
+            "db_id": "FIN-03",
+            "db_name": "Snowflake_CRM_Credit",
+            "ale_p10": 175292.41,
+            "ale_p50": 356757.97,
+            "ale_p90": 648902.24,
+            "ale_mean": 388964.71,
+            "vulnerability": 0.05,
+            "lef_p50": 0.04
+          },
+          {
+            "db_id": "FIN-04",
+            "db_name": "MongoDB_Digital_Channels",
+            "ale_p10": 1611152.13,
+            "ale_p50": 3191989.11,
+            "ale_p90": 5850965.44,
+            "ale_mean": 3509368.66,
+            "vulnerability": 0.6,
+            "lef_p50": 0.44
+          }
+        ],
+        "histogram": {
+          "edges_eur": [
+            0.0,
+            467552.26,
+            935104.53,
+            1402656.79,
+            1870209.06,
+            2337761.32,
+            2805313.58,
+            3272865.85,
+            3740418.11,
+            4207970.37,
+            4675522.64,
+            5143074.9,
+            5610627.17,
+            6078179.43,
+            6545731.69,
+            7013283.96,
+            7480836.22,
+            7948388.49,
+            8415940.75,
+            8883493.01,
+            9351045.28,
+            9818597.54,
+            10286149.8,
+            10753702.07,
+            11221254.33,
+            11688806.6,
+            12156358.86,
+            12623911.12,
+            13091463.39,
+            13559015.65,
+            14026567.92,
+            14494120.18,
+            14961672.44,
+            15429224.71,
+            15896776.97,
+            16364329.23,
+            16831881.5,
+            17299433.76,
+            17766986.03,
+            18234538.29,
+            18702090.55
+          ],
+          "counts_now": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            24,
+            49,
+            91,
+            146,
+            242,
+            340,
+            423,
+            503,
+            581,
+            625,
+            659,
+            695,
+            645,
+            670,
+            593,
+            566,
+            496,
+            463,
+            395,
+            344,
+            294,
+            216,
+            193,
+            158,
+            138,
+            116,
+            82,
+            64,
+            51,
+            41,
+            26,
+            17
+          ],
+          "counts_remediated": [
+            0,
+            173,
+            2655,
+            4309,
+            2249,
+            544,
+            66,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "axis_truncated_at_percentile": 99.5,
+          "overflow_now": 50,
+          "overflow_remediated": 0,
+          "note": "Axis truncated at P99.5; overflow counts the iterations above the axis."
+        }
+      },
+      "investment_ranking": [
+        {
+          "db_id": "FIN-01",
+          "db_name": "Oracle_Core_Banking",
+          "ale_p50": 1796171.46,
+          "ale_p50_rem": 449042.86,
+          "reduction_p50": 1347128.59,
+          "effort_days_total": 1.0,
+          "reduction_per_day": 1347128.59,
+          "residual_ale_p50": 1796171.46,
+          "has_hardening_findings": true,
+          "pq_status": "classical_vulnerable",
+          "mosca_at_risk_conservative": true
+        },
+        {
+          "db_id": "FIN-02",
+          "db_name": "PostgreSQL_Payments",
+          "ale_p50": 3810519.68,
+          "ale_p50_rem": 443083.68,
+          "reduction_p50": 3367436.0,
+          "effort_days_total": 5.5,
+          "reduction_per_day": 612261.09,
+          "residual_ale_p50": 3810519.68,
+          "has_hardening_findings": true,
+          "pq_status": "classical_vulnerable",
+          "mosca_at_risk_conservative": true
+        },
+        {
+          "db_id": "FIN-04",
+          "db_name": "MongoDB_Digital_Channels",
+          "ale_p50": 3191989.11,
+          "ale_p50_rem": 265999.09,
+          "reduction_p50": 2925990.02,
+          "effort_days_total": 6.0,
+          "reduction_per_day": 487665.0,
+          "residual_ale_p50": 3191989.11,
+          "has_hardening_findings": true,
+          "pq_status": "classical_vulnerable",
+          "mosca_at_risk_conservative": false
+        },
+        {
+          "db_id": "FIN-03",
+          "db_name": "Snowflake_CRM_Credit",
+          "ale_p50": 356757.97,
+          "ale_p50_rem": 356757.97,
+          "reduction_p50": 0.0,
+          "effort_days_total": 0.0,
+          "reduction_per_day": 0.0,
+          "residual_ale_p50": 356757.97,
+          "has_hardening_findings": false,
+          "pq_status": "classical_vulnerable",
+          "mosca_at_risk_conservative": true
+        }
+      ],
+      "coverage": {
+        "organisation_pct": {
+          "NIS2": 50.0,
+          "DORA": 37.5,
+          "GDPR": 37.5,
+          "ISO27001": 58.3
+        },
+        "per_database": [
+          {
+            "db_id": "FIN-01",
+            "db_name": "Oracle_Core_Banking",
+            "NIS2": 66.67,
+            "DORA": 50.0,
+            "GDPR": 50.0,
+            "ISO27001": 66.67
+          },
+          {
+            "db_id": "FIN-02",
+            "db_name": "PostgreSQL_Payments",
+            "NIS2": 33.33,
+            "DORA": 0.0,
+            "GDPR": 0.0,
+            "ISO27001": 33.33
+          },
+          {
+            "db_id": "FIN-03",
+            "db_name": "Snowflake_CRM_Credit",
+            "NIS2": 100.0,
+            "DORA": 100.0,
+            "GDPR": 100.0,
+            "ISO27001": 100.0
+          },
+          {
+            "db_id": "FIN-04",
+            "db_name": "MongoDB_Digital_Channels",
+            "NIS2": 0.0,
+            "DORA": 0.0,
+            "GDPR": 0.0,
+            "ISO27001": 33.33
+          }
+        ],
+        "verifiable_controls": {
+          "NIS2": 3,
+          "DORA": 2,
+          "GDPR": 2,
+          "ISO27001": 6
+        },
+        "note": "Coverage counts only the controls qtdb rules can verify; it is not formal compliance.",
+        "dora_applicability": "DORA applies to financial entities; this profile is in scope."
+      },
+      "cbom": {
+        "bomFormat": "CycloneDX",
+        "specVersion": "1.6",
+        "serialNumber": "urn:uuid:95e31dc5-2561-59cd-a749-ead6beeb791a",
+        "version": 1,
+        "metadata": {
+          "timestamp": "2026-12-16T00:00:00+00:00",
+          "tools": {
+            "components": [
+              {
+                "type": "application",
+                "name": "qtdb",
+                "version": "0.4.0"
+              }
+            ]
+          },
+          "properties": [
+            {
+              "name": "qtdb:data_label",
+              "value": "SIMULATED"
+            },
+            {
+              "name": "qtdb:profile",
+              "value": "Financial Institution"
+            }
+          ]
+        },
+        "components": [
+          {
+            "type": "application",
+            "bom-ref": "db/FIN-01",
+            "name": "Oracle_Core_Banking",
+            "description": "Oracle database (simulated inventory asset)",
+            "properties": [
+              {
+                "name": "qtdb:retention_years_x",
+                "value": "15"
+              },
+              {
+                "name": "qtdb:migration_years_y",
+                "value": "4"
+              },
+              {
+                "name": "qtdb:pq_status",
+                "value": "classical_vulnerable"
+              }
+            ]
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/algo/FIN-01",
+            "name": "RSA-2048",
+            "cryptoProperties": {
+              "assetType": "algorithm",
+              "algorithmProperties": {
+                "primitive": "pke",
+                "parameterSetIdentifier": "2048",
+                "cryptoFunctions": [
+                  "encrypt",
+                  "decrypt"
+                ],
+                "nistQuantumSecurityLevel": 0
+              }
+            }
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/proto/FIN-01",
+            "name": "TLS 1.2",
+            "cryptoProperties": {
+              "assetType": "protocol",
+              "protocolProperties": {
+                "type": "tls",
+                "version": "1.2",
+                "cipherSuites": [
+                  {
+                    "name": "ECDHE-RSA-AES256-GCM-SHA384"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "application",
+            "bom-ref": "db/FIN-02",
+            "name": "PostgreSQL_Payments",
+            "description": "PostgreSQL database (simulated inventory asset)",
+            "properties": [
+              {
+                "name": "qtdb:retention_years_x",
+                "value": "12"
+              },
+              {
+                "name": "qtdb:migration_years_y",
+                "value": "3"
+              },
+              {
+                "name": "qtdb:pq_status",
+                "value": "classical_vulnerable"
+              }
+            ]
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/algo/FIN-02",
+            "name": "RSA-2048",
+            "cryptoProperties": {
+              "assetType": "algorithm",
+              "algorithmProperties": {
+                "primitive": "pke",
+                "parameterSetIdentifier": "2048",
+                "cryptoFunctions": [
+                  "encrypt",
+                  "decrypt"
+                ],
+                "nistQuantumSecurityLevel": 0
+              }
+            }
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/proto/FIN-02",
+            "name": "TLS 1.2",
+            "cryptoProperties": {
+              "assetType": "protocol",
+              "protocolProperties": {
+                "type": "tls",
+                "version": "1.2",
+                "cipherSuites": [
+                  {
+                    "name": "ECDHE-RSA-AES128-GCM-SHA256"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "application",
+            "bom-ref": "db/FIN-03",
+            "name": "Snowflake_CRM_Credit",
+            "description": "Snowflake database (simulated inventory asset)",
+            "properties": [
+              {
+                "name": "qtdb:retention_years_x",
+                "value": "10"
+              },
+              {
+                "name": "qtdb:migration_years_y",
+                "value": "2"
+              },
+              {
+                "name": "qtdb:pq_status",
+                "value": "classical_vulnerable"
+              }
+            ]
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/algo/FIN-03",
+            "name": "ECDSA-256",
+            "cryptoProperties": {
+              "assetType": "algorithm",
+              "algorithmProperties": {
+                "primitive": "signature",
+                "parameterSetIdentifier": "256",
+                "cryptoFunctions": [
+                  "sign",
+                  "verify"
+                ],
+                "nistQuantumSecurityLevel": 0,
+                "curve": "secp256r1"
+              }
+            }
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/proto/FIN-03",
+            "name": "TLS 1.3",
+            "cryptoProperties": {
+              "assetType": "protocol",
+              "protocolProperties": {
+                "type": "tls",
+                "version": "1.3",
+                "cipherSuites": [
+                  {
+                    "name": "TLS_AES_256_GCM_SHA384"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "application",
+            "bom-ref": "db/FIN-04",
+            "name": "MongoDB_Digital_Channels",
+            "description": "MongoDB database (simulated inventory asset)",
+            "properties": [
+              {
+                "name": "qtdb:retention_years_x",
+                "value": "7"
+              },
+              {
+                "name": "qtdb:migration_years_y",
+                "value": "2"
+              },
+              {
+                "name": "qtdb:pq_status",
+                "value": "classical_vulnerable"
+              }
+            ]
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/algo/FIN-04",
+            "name": "RSA-2048",
+            "cryptoProperties": {
+              "assetType": "algorithm",
+              "algorithmProperties": {
+                "primitive": "pke",
+                "parameterSetIdentifier": "2048",
+                "cryptoFunctions": [
+                  "encrypt",
+                  "decrypt"
+                ],
+                "nistQuantumSecurityLevel": 0
+              }
+            }
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/proto/FIN-04",
+            "name": "TLS 1.0",
+            "cryptoProperties": {
+              "assetType": "protocol",
+              "protocolProperties": {
+                "type": "tls",
+                "version": "1.0",
+                "cipherSuites": [
+                  {
+                    "name": "AES256-SHA"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "dependencies": [
+          {
+            "ref": "db/FIN-01",
+            "dependsOn": [
+              "crypto/algo/FIN-01",
+              "crypto/proto/FIN-01"
+            ]
+          },
+          {
+            "ref": "db/FIN-02",
+            "dependsOn": [
+              "crypto/algo/FIN-02",
+              "crypto/proto/FIN-02"
+            ]
+          },
+          {
+            "ref": "db/FIN-03",
+            "dependsOn": [
+              "crypto/algo/FIN-03",
+              "crypto/proto/FIN-03"
+            ]
+          },
+          {
+            "ref": "db/FIN-04",
+            "dependsOn": [
+              "crypto/algo/FIN-04",
+              "crypto/proto/FIN-04"
+            ]
+          }
+        ]
+      },
+      "loss_distribution_fit": {
+        "family": "lognormal",
+        "ks_method": "descriptive; parameters estimated from the same sample, classical p-value not formally valid",
+        "ks_verdict": "lognormal rejected at 5% (descriptive KS) — use empirical quantiles; parametric tail is indicative only",
+        "samples": 10000,
+        "shape_sigma": 0.283316,
+        "scale_eur": 9690491.34,
+        "ks_statistic": 0.016345,
+        "ks_pvalue": 0.009455,
+        "quantiles": {
+          "p10": {
+            "empirical_eur": 6672319.15,
+            "parametric_eur": 6740011.53
+          },
+          "p50": {
+            "empirical_eur": 9796226.86,
+            "parametric_eur": 9690491.34
+          },
+          "p90": {
+            "empirical_eur": 13896280.82,
+            "parametric_eur": 13932561.08
+          },
+          "p99": {
+            "empirical_eur": 17633818.19,
+            "parametric_eur": 18732044.59
+          }
+        },
+        "median_ci95_eur": [
+          9636829.32,
+          9744452.17
+        ],
+        "note": "Fit describes the simulated FAIR model output, not observed losses. KS is descriptive (parameters estimated from sample)."
+      }
+    },
+    {
+      "slug": "healthcare",
+      "name": "Hospital & Healthcare Group",
+      "data_label": "SIMULATED",
+      "databases": 4,
+      "inventory": [
+        {
+          "db_id": "HOSP-01",
+          "db_name": "Oracle_EHR_Clinical_Records",
+          "engine": "Oracle",
+          "tls_version": "TLSv1.2",
+          "cipher_suite": "ECDHE-RSA-AES256-GCM-SHA384",
+          "key_algorithm": "RSA",
+          "key_size": 2048,
+          "pq_status": "classical_vulnerable",
+          "retention_years_x": 50,
+          "migration_years_y": 5,
+          "criticality": 5
+        },
+        {
+          "db_id": "HOSP-02",
+          "db_name": "PostgreSQL_Genomics_Research",
+          "engine": "PostgreSQL",
+          "tls_version": "TLSv1.2",
+          "cipher_suite": "ECDHE-RSA-AES128-GCM-SHA256",
+          "key_algorithm": "RSA",
+          "key_size": 2048,
+          "pq_status": "classical_vulnerable",
+          "retention_years_x": 80,
+          "migration_years_y": 3,
+          "criticality": 4
+        },
+        {
+          "db_id": "HOSP-03",
+          "db_name": "SQLServer_Pharmacy_Logistics",
+          "engine": "SQL Server",
+          "tls_version": "TLSv1.1",
+          "cipher_suite": "AES256-SHA",
+          "key_algorithm": "RSA",
+          "key_size": 2048,
+          "pq_status": "classical_vulnerable",
+          "retention_years_x": 12,
+          "migration_years_y": 2,
+          "criticality": 4
+        },
+        {
+          "db_id": "HOSP-04",
+          "db_name": "MongoDB_Patient_Portal",
+          "engine": "MongoDB",
+          "tls_version": "TLSv1.2",
+          "cipher_suite": "ECDHE-RSA-AES256-GCM-SHA384",
+          "key_algorithm": "RSA",
+          "key_size": 2048,
+          "pq_status": "classical_vulnerable",
+          "retention_years_x": 30,
+          "migration_years_y": 2,
+          "criticality": 3
+        }
+      ],
+      "mosca": {
+        "scenarios_years": {
+          "optimistic": 20.0,
+          "base": 15.0,
+          "conservative": 10.0
+        },
+        "at_risk": {
+          "optimistic": 3,
+          "base": 3,
+          "conservative": 4
+        },
+        "assets": [
+          {
+            "db_id": "HOSP-01",
+            "db_name": "Oracle_EHR_Clinical_Records",
+            "engine": "Oracle",
+            "tls_version": "TLSv1.2",
+            "cipher_suite": "ECDHE-RSA-AES256-GCM-SHA384",
+            "key_algorithm": "RSA",
+            "key_size": 2048,
+            "pq_status": "classical_vulnerable",
+            "retention_years_x": 50,
+            "migration_years_y": 5,
+            "criticality": 5,
+            "total_xy": 55,
+            "slack_optimistic": -35.0,
+            "at_risk_optimistic": true,
+            "slack_base": -40.0,
+            "at_risk_base": true,
+            "slack_conservative": -45.0,
+            "at_risk_conservative": true
+          },
+          {
+            "db_id": "HOSP-02",
+            "db_name": "PostgreSQL_Genomics_Research",
+            "engine": "PostgreSQL",
+            "tls_version": "TLSv1.2",
+            "cipher_suite": "ECDHE-RSA-AES128-GCM-SHA256",
+            "key_algorithm": "RSA",
+            "key_size": 2048,
+            "pq_status": "classical_vulnerable",
+            "retention_years_x": 80,
+            "migration_years_y": 3,
+            "criticality": 4,
+            "total_xy": 83,
+            "slack_optimistic": -63.0,
+            "at_risk_optimistic": true,
+            "slack_base": -68.0,
+            "at_risk_base": true,
+            "slack_conservative": -73.0,
+            "at_risk_conservative": true
+          },
+          {
+            "db_id": "HOSP-03",
+            "db_name": "SQLServer_Pharmacy_Logistics",
+            "engine": "SQL Server",
+            "tls_version": "TLSv1.1",
+            "cipher_suite": "AES256-SHA",
+            "key_algorithm": "RSA",
+            "key_size": 2048,
+            "pq_status": "classical_vulnerable",
+            "retention_years_x": 12,
+            "migration_years_y": 2,
+            "criticality": 4,
+            "total_xy": 14,
+            "slack_optimistic": 6.0,
+            "at_risk_optimistic": false,
+            "slack_base": 1.0,
+            "at_risk_base": false,
+            "slack_conservative": -4.0,
+            "at_risk_conservative": true
+          },
+          {
+            "db_id": "HOSP-04",
+            "db_name": "MongoDB_Patient_Portal",
+            "engine": "MongoDB",
+            "tls_version": "TLSv1.2",
+            "cipher_suite": "ECDHE-RSA-AES256-GCM-SHA384",
+            "key_algorithm": "RSA",
+            "key_size": 2048,
+            "pq_status": "classical_vulnerable",
+            "retention_years_x": 30,
+            "migration_years_y": 2,
+            "criticality": 3,
+            "total_xy": 32,
+            "slack_optimistic": -12.0,
+            "at_risk_optimistic": true,
+            "slack_base": -17.0,
+            "at_risk_base": true,
+            "slack_conservative": -22.0,
+            "at_risk_conservative": true
+          }
+        ]
+      },
+      "findings": [
+        {
+          "finding_id": "HOSP-04-QTDB-NET-003",
+          "db_id": "HOSP-04",
+          "db_name": "MongoDB_Patient_Portal",
+          "engine": "MongoDB",
+          "rule_id": "QTDB-NET-003",
+          "title": "Public network exposure (0.0.0.0/0)",
+          "severity": "critical",
+          "cis_ref": "CIS Benchmark: Network access / listener binding",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(g)"
+            ],
+            "DORA": [
+              "Art.9(4)(c)"
+            ],
+            "GDPR": [
+              "Art.32(1)(b)"
+            ],
+            "ISO27001": [
+              "A.8.20",
+              "A.8.21"
+            ]
+          },
+          "observed_value": "public_exposure=True",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "07dd65ff3c69af4890953a49293efb9f945341eed249c6e5aadf86d554252d93",
+          "remediation_sql": "# mongod.conf\nnet:\n  bindIp: 127.0.0.1,<internal_ip>",
+          "effort_days": 0.5
+        },
+        {
+          "finding_id": "HOSP-01-QTDB-PRIV-005",
+          "db_id": "HOSP-01",
+          "db_name": "Oracle_EHR_Clinical_Records",
+          "engine": "Oracle",
+          "rule_id": "QTDB-PRIV-005",
+          "title": "Excessive privileges (SUPERUSER/DBA/sysadmin)",
+          "severity": "high",
+          "cis_ref": "CIS Benchmark: Authorization / least privilege",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(i)"
+            ],
+            "DORA": [
+              "Art.9(4)(c)"
+            ],
+            "GDPR": [
+              "Art.32(1)(b)"
+            ],
+            "ISO27001": [
+              "A.8.2",
+              "A.8.3"
+            ]
+          },
+          "observed_value": "excessive_privileges=True",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "e03df339a56024c72e5e6ff3fee9fd37a1ccd05871e7857cc295216c86e12262",
+          "remediation_sql": "SELECT grantee FROM dba_role_privs WHERE granted_role = 'DBA';\nREVOKE DBA FROM <user>;\nGRANT CREATE SESSION TO <user>;",
+          "effort_days": 1.0
+        },
+        {
+          "finding_id": "HOSP-02-QTDB-ENC-002",
+          "db_id": "HOSP-02",
+          "db_name": "PostgreSQL_Genomics_Research",
+          "engine": "PostgreSQL",
+          "rule_id": "QTDB-ENC-002",
+          "title": "Encryption at rest (TDE) disabled",
+          "severity": "high",
+          "cis_ref": "CIS Benchmark: Encryption at rest / TDE",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(h)"
+            ],
+            "DORA": [
+              "Art.9(4)(d)"
+            ],
+            "GDPR": [
+              "Art.32(1)(a)"
+            ],
+            "ISO27001": [
+              "A.8.24"
+            ]
+          },
+          "observed_value": "tde_enabled=False",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "2e41ddc3d40a4e254ddb7a39aa64e4ce20e8c167b4fe35057ff1d61a0e487232",
+          "remediation_sql": "-- PostgreSQL has no native TDE.\n-- Options: volume encryption (LUKS/EBS+KMS) or a distribution with TDE.\nSHOW data_directory; -- identify the volume to encrypt",
+          "effort_days": 3.0
+        },
+        {
+          "finding_id": "HOSP-02-QTDB-PRIV-005",
+          "db_id": "HOSP-02",
+          "db_name": "PostgreSQL_Genomics_Research",
+          "engine": "PostgreSQL",
+          "rule_id": "QTDB-PRIV-005",
+          "title": "Excessive privileges (SUPERUSER/DBA/sysadmin)",
+          "severity": "high",
+          "cis_ref": "CIS Benchmark: Authorization / least privilege",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(i)"
+            ],
+            "DORA": [
+              "Art.9(4)(c)"
+            ],
+            "GDPR": [
+              "Art.32(1)(b)"
+            ],
+            "ISO27001": [
+              "A.8.2",
+              "A.8.3"
+            ]
+          },
+          "observed_value": "excessive_privileges=True",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "b8573de54a6eb796d9563d27d079a7b5efbbc620ede12813acccaa7f0dedee3b",
+          "remediation_sql": "SELECT rolname FROM pg_roles WHERE rolsuper AND rolname <> 'postgres';\nALTER ROLE <app_role> NOSUPERUSER NOCREATEDB NOCREATEROLE;\nREVOKE ALL ON SCHEMA public FROM PUBLIC;",
+          "effort_days": 1.0
+        },
+        {
+          "finding_id": "HOSP-03-QTDB-TLS-001",
+          "db_id": "HOSP-03",
+          "db_name": "SQLServer_Pharmacy_Logistics",
+          "engine": "SQL Server",
+          "rule_id": "QTDB-TLS-001",
+          "title": "Legacy TLS enabled (below 1.2)",
+          "severity": "high",
+          "cis_ref": "CIS Benchmark: Encryption in transit (minimum TLS 1.2)",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(h)"
+            ],
+            "DORA": [
+              "Art.9(4)(d)"
+            ],
+            "GDPR": [
+              "Art.32(1)(a)"
+            ],
+            "ISO27001": [
+              "A.8.24",
+              "A.8.20"
+            ]
+          },
+          "observed_value": "tls_version=TLSv1.1",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "4f69e81c97abc936d33895337dae57b0e8b1a3fac6d169caf9a26204cb24c27f",
+          "remediation_sql": "-- SQL Server Configuration Manager > Protocols > Force Encryption = Yes\n-- Disable TLS 1.0/1.1 via SCHANNEL (Windows registry) and restart the service.\nSELECT session_id, encrypt_option FROM sys.dm_exec_connections; -- validate",
+          "effort_days": 1.0
+        },
+        {
+          "finding_id": "HOSP-03-QTDB-ENC-002",
+          "db_id": "HOSP-03",
+          "db_name": "SQLServer_Pharmacy_Logistics",
+          "engine": "SQL Server",
+          "rule_id": "QTDB-ENC-002",
+          "title": "Encryption at rest (TDE) disabled",
+          "severity": "high",
+          "cis_ref": "CIS Benchmark: Encryption at rest / TDE",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(h)"
+            ],
+            "DORA": [
+              "Art.9(4)(d)"
+            ],
+            "GDPR": [
+              "Art.32(1)(a)"
+            ],
+            "ISO27001": [
+              "A.8.24"
+            ]
+          },
+          "observed_value": "tde_enabled=False",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "3bcf025e63203db1ea285a86ea9b2c17086a8cb9fe69dd528768b3db3b4a8047",
+          "remediation_sql": "USE [SQLServer_Pharmacy_Logistics];\nCREATE DATABASE ENCRYPTION KEY WITH ALGORITHM = AES_256 ENCRYPTION BY SERVER CERTIFICATE <TdeCert>;\nALTER DATABASE [SQLServer_Pharmacy_Logistics] SET ENCRYPTION ON;",
+          "effort_days": 3.0
+        },
+        {
+          "finding_id": "HOSP-03-QTDB-PRIV-005",
+          "db_id": "HOSP-03",
+          "db_name": "SQLServer_Pharmacy_Logistics",
+          "engine": "SQL Server",
+          "rule_id": "QTDB-PRIV-005",
+          "title": "Excessive privileges (SUPERUSER/DBA/sysadmin)",
+          "severity": "high",
+          "cis_ref": "CIS Benchmark: Authorization / least privilege",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(i)"
+            ],
+            "DORA": [
+              "Art.9(4)(c)"
+            ],
+            "GDPR": [
+              "Art.32(1)(b)"
+            ],
+            "ISO27001": [
+              "A.8.2",
+              "A.8.3"
+            ]
+          },
+          "observed_value": "excessive_privileges=True",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "c9dfeec1128c47dcfeaa580b69176ef3542d61b5f093a5d4ea2e62445038da93",
+          "remediation_sql": "SELECT m.name FROM sys.server_role_members r\nJOIN sys.server_principals m ON r.member_principal_id = m.principal_id\nWHERE r.role_principal_id = SUSER_ID('sysadmin');\nALTER SERVER ROLE sysadmin DROP MEMBER [<login>];",
+          "effort_days": 1.0
+        },
+        {
+          "finding_id": "HOSP-04-QTDB-ENC-002",
+          "db_id": "HOSP-04",
+          "db_name": "MongoDB_Patient_Portal",
+          "engine": "MongoDB",
+          "rule_id": "QTDB-ENC-002",
+          "title": "Encryption at rest (TDE) disabled",
+          "severity": "high",
+          "cis_ref": "CIS Benchmark: Encryption at rest / TDE",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(h)"
+            ],
+            "DORA": [
+              "Art.9(4)(d)"
+            ],
+            "GDPR": [
+              "Art.32(1)(a)"
+            ],
+            "ISO27001": [
+              "A.8.24"
+            ]
+          },
+          "observed_value": "tde_enabled=False",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "807ed4ee979f55a5e69b3e52e8ee612dcd969164be889454d349d1f87a9b31da",
+          "remediation_sql": "# mongod.conf (Enterprise)\nsecurity:\n  enableEncryption: true\n  kmipServerName: <host_kms>",
+          "effort_days": 3.0
+        },
+        {
+          "finding_id": "HOSP-02-QTDB-AUTH-004",
+          "db_id": "HOSP-02",
+          "db_name": "PostgreSQL_Genomics_Research",
+          "engine": "PostgreSQL",
+          "rule_id": "QTDB-AUTH-004",
+          "title": "Weak password hashes (MD5/SHA-1/SCRAM-SHA-1)",
+          "severity": "medium",
+          "cis_ref": "CIS Benchmark: Authentication / password hashing",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(i)"
+            ],
+            "DORA": [
+              "Art.9(4)(d)"
+            ],
+            "GDPR": [
+              "Art.32(1)(b)"
+            ],
+            "ISO27001": [
+              "A.8.5"
+            ]
+          },
+          "observed_value": "weak_password_hashes=True",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "20194285b9dc6ba95644e639a499d480872abd82f759aab051e537b2e25b2bf7",
+          "remediation_sql": "ALTER SYSTEM SET password_encryption = 'scram-sha-256';\nSELECT pg_reload_conf();\n-- Reset legacy passwords (md5): ALTER ROLE <role> PASSWORD '<new_password>';",
+          "effort_days": 1.5
+        },
+        {
+          "finding_id": "HOSP-04-QTDB-AUTH-004",
+          "db_id": "HOSP-04",
+          "db_name": "MongoDB_Patient_Portal",
+          "engine": "MongoDB",
+          "rule_id": "QTDB-AUTH-004",
+          "title": "Weak password hashes (MD5/SHA-1/SCRAM-SHA-1)",
+          "severity": "medium",
+          "cis_ref": "CIS Benchmark: Authentication / password hashing",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(i)"
+            ],
+            "DORA": [
+              "Art.9(4)(d)"
+            ],
+            "GDPR": [
+              "Art.32(1)(b)"
+            ],
+            "ISO27001": [
+              "A.8.5"
+            ]
+          },
+          "observed_value": "weak_password_hashes=True",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "1ea95ae1ab7821e1c885efbbfc188eec7d35f4136dbdba78a1a46abd22d99ef5",
+          "remediation_sql": "db.adminCommand({ setParameter: 1, authenticationMechanisms: [\"SCRAM-SHA-256\"] });\n// Recreate legacy users with the SCRAM-SHA-256 mechanism.",
+          "effort_days": 1.5
+        }
+      ],
+      "severity_counts": {
+        "critical": 1,
+        "high": 7,
+        "medium": 2,
+        "low": 0
+      },
+      "risk": {
+        "iterations": 10000,
+        "seed": 42,
+        "total_now": {
+          "p10": 5398294.2,
+          "p50": 7457854.58,
+          "p90": 9960680.89,
+          "mean": 7603186.52
+        },
+        "total_remediated": {
+          "p10": 687549.33,
+          "p50": 947777.99,
+          "p90": 1255282.22,
+          "mean": 963051.01
+        },
+        "per_database": [
+          {
+            "db_id": "HOSP-01",
+            "db_name": "Oracle_EHR_Clinical_Records",
+            "ale_p10": 572529.54,
+            "ale_p50": 1108796.06,
+            "ale_p90": 1952145.7,
+            "ale_mean": 1197180.59,
+            "vulnerability": 0.2,
+            "lef_p50": 0.19
+          },
+          {
+            "db_id": "HOSP-02",
+            "db_name": "PostgreSQL_Genomics_Research",
+            "ale_p10": 999136.82,
+            "ale_p50": 1918820.08,
+            "ale_p90": 3426453.13,
+            "ale_mean": 2086591.3,
+            "vulnerability": 0.43,
+            "lef_p50": 0.4
+          },
+          {
+            "db_id": "HOSP-03",
+            "db_name": "SQLServer_Pharmacy_Logistics",
+            "ale_p10": 1143758.19,
+            "ale_p50": 2215784.26,
+            "ale_p90": 3938093.3,
+            "ale_mean": 2409207.47,
+            "vulnerability": 0.5,
+            "lef_p50": 0.47
+          },
+          {
+            "db_id": "HOSP-04",
+            "db_name": "MongoDB_Patient_Portal",
+            "ale_p10": 916599.78,
+            "ale_p50": 1757987.77,
+            "ale_p90": 3098083.55,
+            "ale_mean": 1910207.16,
+            "vulnerability": 0.53,
+            "lef_p50": 0.49
+          }
+        ],
+        "histogram": {
+          "edges_eur": [
+            0.0,
+            325745.31,
+            651490.63,
+            977235.94,
+            1302981.25,
+            1628726.57,
+            1954471.88,
+            2280217.19,
+            2605962.51,
+            2931707.82,
+            3257453.13,
+            3583198.44,
+            3908943.76,
+            4234689.07,
+            4560434.38,
+            4886179.7,
+            5211925.01,
+            5537670.32,
+            5863415.64,
+            6189160.95,
+            6514906.26,
+            6840651.58,
+            7166396.89,
+            7492142.2,
+            7817887.52,
+            8143632.83,
+            8469378.14,
+            8795123.46,
+            9120868.77,
+            9446614.08,
+            9772359.39,
+            10098104.71,
+            10423850.02,
+            10749595.33,
+            11075340.65,
+            11401085.96,
+            11726831.27,
+            12052576.59,
+            12378321.9,
+            12704067.21,
+            13029812.53
+          ],
+          "counts_now": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            10,
+            37,
+            84,
+            111,
+            219,
+            317,
+            380,
+            489,
+            613,
+            653,
+            679,
+            775,
+            694,
+            707,
+            667,
+            622,
+            551,
+            452,
+            418,
+            367,
+            237,
+            214,
+            182,
+            116,
+            109,
+            82,
+            43,
+            45,
+            42,
+            27
+          ],
+          "counts_remediated": [
+            0,
+            678,
+            4852,
+            3737,
+            679,
+            53,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "axis_truncated_at_percentile": 99.5,
+          "overflow_now": 50,
+          "overflow_remediated": 0,
+          "note": "Axis truncated at P99.5; overflow counts the iterations above the axis."
+        }
+      },
+      "investment_ranking": [
+        {
+          "db_id": "HOSP-01",
+          "db_name": "Oracle_EHR_Clinical_Records",
+          "ale_p50": 1108796.06,
+          "ale_p50_rem": 277199.01,
+          "reduction_p50": 831597.04,
+          "effort_days_total": 1.0,
+          "reduction_per_day": 831597.04,
+          "residual_ale_p50": 1108796.06,
+          "has_hardening_findings": true,
+          "pq_status": "classical_vulnerable",
+          "mosca_at_risk_conservative": true
+        },
+        {
+          "db_id": "HOSP-03",
+          "db_name": "SQLServer_Pharmacy_Logistics",
+          "ale_p50": 2215784.26,
+          "ale_p50_rem": 221578.43,
+          "reduction_p50": 1994205.84,
+          "effort_days_total": 5.0,
+          "reduction_per_day": 398841.17,
+          "residual_ale_p50": 2215784.26,
+          "has_hardening_findings": true,
+          "pq_status": "classical_vulnerable",
+          "mosca_at_risk_conservative": true
+        },
+        {
+          "db_id": "HOSP-04",
+          "db_name": "MongoDB_Patient_Portal",
+          "ale_p50": 1757987.77,
+          "ale_p50_rem": 165847.9,
+          "reduction_p50": 1592139.86,
+          "effort_days_total": 5.0,
+          "reduction_per_day": 318427.97,
+          "residual_ale_p50": 1757987.77,
+          "has_hardening_findings": true,
+          "pq_status": "classical_vulnerable",
+          "mosca_at_risk_conservative": true
+        },
+        {
+          "db_id": "HOSP-02",
+          "db_name": "PostgreSQL_Genomics_Research",
+          "ale_p50": 1918820.08,
+          "ale_p50_rem": 223118.61,
+          "reduction_p50": 1695701.47,
+          "effort_days_total": 5.5,
+          "reduction_per_day": 308309.36,
+          "residual_ale_p50": 1918820.08,
+          "has_hardening_findings": true,
+          "pq_status": "classical_vulnerable",
+          "mosca_at_risk_conservative": true
+        }
+      ],
+      "coverage": {
+        "organisation_pct": {
+          "NIS2": 33.3,
+          "DORA": 12.5,
+          "GDPR": 12.5,
+          "ISO27001": 41.7
+        },
+        "per_database": [
+          {
+            "db_id": "HOSP-01",
+            "db_name": "Oracle_EHR_Clinical_Records",
+            "NIS2": 66.67,
+            "DORA": 50.0,
+            "GDPR": 50.0,
+            "ISO27001": 66.67
+          },
+          {
+            "db_id": "HOSP-02",
+            "db_name": "PostgreSQL_Genomics_Research",
+            "NIS2": 33.33,
+            "DORA": 0.0,
+            "GDPR": 0.0,
+            "ISO27001": 33.33
+          },
+          {
+            "db_id": "HOSP-03",
+            "db_name": "SQLServer_Pharmacy_Logistics",
+            "NIS2": 33.33,
+            "DORA": 0.0,
+            "GDPR": 0.0,
+            "ISO27001": 33.33
+          },
+          {
+            "db_id": "HOSP-04",
+            "db_name": "MongoDB_Patient_Portal",
+            "NIS2": 0.0,
+            "DORA": 0.0,
+            "GDPR": 0.0,
+            "ISO27001": 33.33
+          }
+        ],
+        "verifiable_controls": {
+          "NIS2": 3,
+          "DORA": 2,
+          "GDPR": 2,
+          "ISO27001": 6
+        },
+        "note": "Coverage counts only the controls qtdb rules can verify; it is not formal compliance.",
+        "dora_applicability": "DORA applies to financial entities; for this profile the DORA mapping is indicative only, not an applicability claim."
+      },
+      "cbom": {
+        "bomFormat": "CycloneDX",
+        "specVersion": "1.6",
+        "serialNumber": "urn:uuid:49176707-c5a4-573c-93cd-68a77f6ad2a0",
+        "version": 1,
+        "metadata": {
+          "timestamp": "2026-12-16T00:00:00+00:00",
+          "tools": {
+            "components": [
+              {
+                "type": "application",
+                "name": "qtdb",
+                "version": "0.4.0"
+              }
+            ]
+          },
+          "properties": [
+            {
+              "name": "qtdb:data_label",
+              "value": "SIMULATED"
+            },
+            {
+              "name": "qtdb:profile",
+              "value": "Hospital & Healthcare Group"
+            }
+          ]
+        },
+        "components": [
+          {
+            "type": "application",
+            "bom-ref": "db/HOSP-01",
+            "name": "Oracle_EHR_Clinical_Records",
+            "description": "Oracle database (simulated inventory asset)",
+            "properties": [
+              {
+                "name": "qtdb:retention_years_x",
+                "value": "50"
+              },
+              {
+                "name": "qtdb:migration_years_y",
+                "value": "5"
+              },
+              {
+                "name": "qtdb:pq_status",
+                "value": "classical_vulnerable"
+              }
+            ]
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/algo/HOSP-01",
+            "name": "RSA-2048",
+            "cryptoProperties": {
+              "assetType": "algorithm",
+              "algorithmProperties": {
+                "primitive": "pke",
+                "parameterSetIdentifier": "2048",
+                "cryptoFunctions": [
+                  "encrypt",
+                  "decrypt"
+                ],
+                "nistQuantumSecurityLevel": 0
+              }
+            }
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/proto/HOSP-01",
+            "name": "TLS 1.2",
+            "cryptoProperties": {
+              "assetType": "protocol",
+              "protocolProperties": {
+                "type": "tls",
+                "version": "1.2",
+                "cipherSuites": [
+                  {
+                    "name": "ECDHE-RSA-AES256-GCM-SHA384"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "application",
+            "bom-ref": "db/HOSP-02",
+            "name": "PostgreSQL_Genomics_Research",
+            "description": "PostgreSQL database (simulated inventory asset)",
+            "properties": [
+              {
+                "name": "qtdb:retention_years_x",
+                "value": "80"
+              },
+              {
+                "name": "qtdb:migration_years_y",
+                "value": "3"
+              },
+              {
+                "name": "qtdb:pq_status",
+                "value": "classical_vulnerable"
+              }
+            ]
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/algo/HOSP-02",
+            "name": "RSA-2048",
+            "cryptoProperties": {
+              "assetType": "algorithm",
+              "algorithmProperties": {
+                "primitive": "pke",
+                "parameterSetIdentifier": "2048",
+                "cryptoFunctions": [
+                  "encrypt",
+                  "decrypt"
+                ],
+                "nistQuantumSecurityLevel": 0
+              }
+            }
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/proto/HOSP-02",
+            "name": "TLS 1.2",
+            "cryptoProperties": {
+              "assetType": "protocol",
+              "protocolProperties": {
+                "type": "tls",
+                "version": "1.2",
+                "cipherSuites": [
+                  {
+                    "name": "ECDHE-RSA-AES128-GCM-SHA256"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "application",
+            "bom-ref": "db/HOSP-03",
+            "name": "SQLServer_Pharmacy_Logistics",
+            "description": "SQL Server database (simulated inventory asset)",
+            "properties": [
+              {
+                "name": "qtdb:retention_years_x",
+                "value": "12"
+              },
+              {
+                "name": "qtdb:migration_years_y",
+                "value": "2"
+              },
+              {
+                "name": "qtdb:pq_status",
+                "value": "classical_vulnerable"
+              }
+            ]
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/algo/HOSP-03",
+            "name": "RSA-2048",
+            "cryptoProperties": {
+              "assetType": "algorithm",
+              "algorithmProperties": {
+                "primitive": "pke",
+                "parameterSetIdentifier": "2048",
+                "cryptoFunctions": [
+                  "encrypt",
+                  "decrypt"
+                ],
+                "nistQuantumSecurityLevel": 0
+              }
+            }
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/proto/HOSP-03",
+            "name": "TLS 1.1",
+            "cryptoProperties": {
+              "assetType": "protocol",
+              "protocolProperties": {
+                "type": "tls",
+                "version": "1.1",
+                "cipherSuites": [
+                  {
+                    "name": "AES256-SHA"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "application",
+            "bom-ref": "db/HOSP-04",
+            "name": "MongoDB_Patient_Portal",
+            "description": "MongoDB database (simulated inventory asset)",
+            "properties": [
+              {
+                "name": "qtdb:retention_years_x",
+                "value": "30"
+              },
+              {
+                "name": "qtdb:migration_years_y",
+                "value": "2"
+              },
+              {
+                "name": "qtdb:pq_status",
+                "value": "classical_vulnerable"
+              }
+            ]
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/algo/HOSP-04",
+            "name": "RSA-2048",
+            "cryptoProperties": {
+              "assetType": "algorithm",
+              "algorithmProperties": {
+                "primitive": "pke",
+                "parameterSetIdentifier": "2048",
+                "cryptoFunctions": [
+                  "encrypt",
+                  "decrypt"
+                ],
+                "nistQuantumSecurityLevel": 0
+              }
+            }
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/proto/HOSP-04",
+            "name": "TLS 1.2",
+            "cryptoProperties": {
+              "assetType": "protocol",
+              "protocolProperties": {
+                "type": "tls",
+                "version": "1.2",
+                "cipherSuites": [
+                  {
+                    "name": "ECDHE-RSA-AES256-GCM-SHA384"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "dependencies": [
+          {
+            "ref": "db/HOSP-01",
+            "dependsOn": [
+              "crypto/algo/HOSP-01",
+              "crypto/proto/HOSP-01"
+            ]
+          },
+          {
+            "ref": "db/HOSP-02",
+            "dependsOn": [
+              "crypto/algo/HOSP-02",
+              "crypto/proto/HOSP-02"
+            ]
+          },
+          {
+            "ref": "db/HOSP-03",
+            "dependsOn": [
+              "crypto/algo/HOSP-03",
+              "crypto/proto/HOSP-03"
+            ]
+          },
+          {
+            "ref": "db/HOSP-04",
+            "dependsOn": [
+              "crypto/algo/HOSP-04",
+              "crypto/proto/HOSP-04"
+            ]
+          }
+        ]
+      },
+      "loss_distribution_fit": {
+        "family": "lognormal",
+        "ks_method": "descriptive; parameters estimated from the same sample, classical p-value not formally valid",
+        "ks_verdict": "lognormal rejected at 5% (descriptive KS) — use empirical quantiles; parametric tail is indicative only",
+        "samples": 10000,
+        "shape_sigma": 0.238639,
+        "scale_eur": 7392825.53,
+        "ks_statistic": 0.016082,
+        "ks_pvalue": 0.011214,
+        "quantiles": {
+          "p10": {
+            "empirical_eur": 5398294.2,
+            "parametric_eur": 5444912.65
+          },
+          "p50": {
+            "empirical_eur": 7457854.58,
+            "parametric_eur": 7392825.53
+          },
+          "p90": {
+            "empirical_eur": 9960680.89,
+            "parametric_eur": 10037602.59
+          },
+          "p99": {
+            "empirical_eur": 12501434.32,
+            "parametric_eur": 12879894.57
+          }
+        },
+        "median_ci95_eur": [
+          7358327.62,
+          7427485.18
+        ],
+        "note": "Fit describes the simulated FAIR model output, not observed losses. KS is descriptive (parameters estimated from sample)."
+      }
+    },
+    {
+      "slug": "logistics",
+      "name": "Multinational & Logistics",
+      "data_label": "SIMULATED",
+      "databases": 5,
+      "inventory": [
+        {
+          "db_id": "MNL-01",
+          "db_name": "SQLServer_ERP_Global",
+          "engine": "SQL Server",
+          "tls_version": "TLSv1.2",
+          "cipher_suite": "ECDHE-RSA-AES256-GCM-SHA384",
+          "key_algorithm": "RSA",
+          "key_size": 2048,
+          "pq_status": "classical_vulnerable",
+          "retention_years_x": 10,
+          "migration_years_y": 4,
+          "criticality": 5
+        },
+        {
+          "db_id": "MNL-02",
+          "db_name": "PostgreSQL_Supply_Chain",
+          "engine": "PostgreSQL",
+          "tls_version": "TLSv1.3",
+          "cipher_suite": "TLS_AES_256_GCM_SHA384",
+          "key_algorithm": "ECDSA",
+          "key_size": 256,
+          "pq_status": "classical_vulnerable",
+          "retention_years_x": 8,
+          "migration_years_y": 2,
+          "criticality": 4
+        },
+        {
+          "db_id": "MNL-03",
+          "db_name": "Snowflake_CRM_Sales",
+          "engine": "Snowflake",
+          "tls_version": "TLSv1.3",
+          "cipher_suite": "TLS_AES_256_GCM_SHA384",
+          "key_algorithm": "ECDSA",
+          "key_size": 256,
+          "pq_status": "classical_vulnerable",
+          "retention_years_x": 7,
+          "migration_years_y": 2,
+          "criticality": 3
+        },
+        {
+          "db_id": "MNL-04",
+          "db_name": "Redis_IoT_Telemetry",
+          "engine": "Redis",
+          "tls_version": "TLSv1.0",
+          "cipher_suite": "AES256-SHA",
+          "key_algorithm": "RSA",
+          "key_size": 2048,
+          "pq_status": "classical_vulnerable",
+          "retention_years_x": 3,
+          "migration_years_y": 1,
+          "criticality": 3
+        },
+        {
+          "db_id": "MNL-05",
+          "db_name": "PostgreSQL_Intellectual_Property",
+          "engine": "PostgreSQL",
+          "tls_version": "TLSv1.2",
+          "cipher_suite": "ECDHE-RSA-AES256-GCM-SHA384",
+          "key_algorithm": "RSA",
+          "key_size": 3072,
+          "pq_status": "classical_vulnerable",
+          "retention_years_x": 25,
+          "migration_years_y": 3,
+          "criticality": 5
+        }
+      ],
+      "mosca": {
+        "scenarios_years": {
+          "optimistic": 20.0,
+          "base": 15.0,
+          "conservative": 10.0
+        },
+        "at_risk": {
+          "optimistic": 1,
+          "base": 1,
+          "conservative": 2
+        },
+        "assets": [
+          {
+            "db_id": "MNL-01",
+            "db_name": "SQLServer_ERP_Global",
+            "engine": "SQL Server",
+            "tls_version": "TLSv1.2",
+            "cipher_suite": "ECDHE-RSA-AES256-GCM-SHA384",
+            "key_algorithm": "RSA",
+            "key_size": 2048,
+            "pq_status": "classical_vulnerable",
+            "retention_years_x": 10,
+            "migration_years_y": 4,
+            "criticality": 5,
+            "total_xy": 14,
+            "slack_optimistic": 6.0,
+            "at_risk_optimistic": false,
+            "slack_base": 1.0,
+            "at_risk_base": false,
+            "slack_conservative": -4.0,
+            "at_risk_conservative": true
+          },
+          {
+            "db_id": "MNL-02",
+            "db_name": "PostgreSQL_Supply_Chain",
+            "engine": "PostgreSQL",
+            "tls_version": "TLSv1.3",
+            "cipher_suite": "TLS_AES_256_GCM_SHA384",
+            "key_algorithm": "ECDSA",
+            "key_size": 256,
+            "pq_status": "classical_vulnerable",
+            "retention_years_x": 8,
+            "migration_years_y": 2,
+            "criticality": 4,
+            "total_xy": 10,
+            "slack_optimistic": 10.0,
+            "at_risk_optimistic": false,
+            "slack_base": 5.0,
+            "at_risk_base": false,
+            "slack_conservative": 0.0,
+            "at_risk_conservative": false
+          },
+          {
+            "db_id": "MNL-03",
+            "db_name": "Snowflake_CRM_Sales",
+            "engine": "Snowflake",
+            "tls_version": "TLSv1.3",
+            "cipher_suite": "TLS_AES_256_GCM_SHA384",
+            "key_algorithm": "ECDSA",
+            "key_size": 256,
+            "pq_status": "classical_vulnerable",
+            "retention_years_x": 7,
+            "migration_years_y": 2,
+            "criticality": 3,
+            "total_xy": 9,
+            "slack_optimistic": 11.0,
+            "at_risk_optimistic": false,
+            "slack_base": 6.0,
+            "at_risk_base": false,
+            "slack_conservative": 1.0,
+            "at_risk_conservative": false
+          },
+          {
+            "db_id": "MNL-04",
+            "db_name": "Redis_IoT_Telemetry",
+            "engine": "Redis",
+            "tls_version": "TLSv1.0",
+            "cipher_suite": "AES256-SHA",
+            "key_algorithm": "RSA",
+            "key_size": 2048,
+            "pq_status": "classical_vulnerable",
+            "retention_years_x": 3,
+            "migration_years_y": 1,
+            "criticality": 3,
+            "total_xy": 4,
+            "slack_optimistic": 16.0,
+            "at_risk_optimistic": false,
+            "slack_base": 11.0,
+            "at_risk_base": false,
+            "slack_conservative": 6.0,
+            "at_risk_conservative": false
+          },
+          {
+            "db_id": "MNL-05",
+            "db_name": "PostgreSQL_Intellectual_Property",
+            "engine": "PostgreSQL",
+            "tls_version": "TLSv1.2",
+            "cipher_suite": "ECDHE-RSA-AES256-GCM-SHA384",
+            "key_algorithm": "RSA",
+            "key_size": 3072,
+            "pq_status": "classical_vulnerable",
+            "retention_years_x": 25,
+            "migration_years_y": 3,
+            "criticality": 5,
+            "total_xy": 28,
+            "slack_optimistic": -8.0,
+            "at_risk_optimistic": true,
+            "slack_base": -13.0,
+            "at_risk_base": true,
+            "slack_conservative": -18.0,
+            "at_risk_conservative": true
+          }
+        ]
+      },
+      "findings": [
+        {
+          "finding_id": "MNL-04-QTDB-NET-003",
+          "db_id": "MNL-04",
+          "db_name": "Redis_IoT_Telemetry",
+          "engine": "Redis",
+          "rule_id": "QTDB-NET-003",
+          "title": "Public network exposure (0.0.0.0/0)",
+          "severity": "critical",
+          "cis_ref": "CIS Benchmark: Network access / listener binding",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(g)"
+            ],
+            "DORA": [
+              "Art.9(4)(c)"
+            ],
+            "GDPR": [
+              "Art.32(1)(b)"
+            ],
+            "ISO27001": [
+              "A.8.20",
+              "A.8.21"
+            ]
+          },
+          "observed_value": "public_exposure=True",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "8671e6dc1fe743c8685a75e8eac584f173e768476230783e73735704b3541f98",
+          "remediation_sql": "# redis.conf\nbind <internal_ip>\nprotected-mode yes\nrequirepass <strong_password>",
+          "effort_days": 0.5
+        },
+        {
+          "finding_id": "MNL-01-QTDB-PRIV-005",
+          "db_id": "MNL-01",
+          "db_name": "SQLServer_ERP_Global",
+          "engine": "SQL Server",
+          "rule_id": "QTDB-PRIV-005",
+          "title": "Excessive privileges (SUPERUSER/DBA/sysadmin)",
+          "severity": "high",
+          "cis_ref": "CIS Benchmark: Authorization / least privilege",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(i)"
+            ],
+            "DORA": [
+              "Art.9(4)(c)"
+            ],
+            "GDPR": [
+              "Art.32(1)(b)"
+            ],
+            "ISO27001": [
+              "A.8.2",
+              "A.8.3"
+            ]
+          },
+          "observed_value": "excessive_privileges=True",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "e16788e0986efc6d901b90d1b22f257fd6c995a13b06ddfe99e81ab1b94b656e",
+          "remediation_sql": "SELECT m.name FROM sys.server_role_members r\nJOIN sys.server_principals m ON r.member_principal_id = m.principal_id\nWHERE r.role_principal_id = SUSER_ID('sysadmin');\nALTER SERVER ROLE sysadmin DROP MEMBER [<login>];",
+          "effort_days": 1.0
+        },
+        {
+          "finding_id": "MNL-02-QTDB-ENC-002",
+          "db_id": "MNL-02",
+          "db_name": "PostgreSQL_Supply_Chain",
+          "engine": "PostgreSQL",
+          "rule_id": "QTDB-ENC-002",
+          "title": "Encryption at rest (TDE) disabled",
+          "severity": "high",
+          "cis_ref": "CIS Benchmark: Encryption at rest / TDE",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(h)"
+            ],
+            "DORA": [
+              "Art.9(4)(d)"
+            ],
+            "GDPR": [
+              "Art.32(1)(a)"
+            ],
+            "ISO27001": [
+              "A.8.24"
+            ]
+          },
+          "observed_value": "tde_enabled=False",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "2eb97964a0a3b0f64a800ce2efed3c723d95a1366f05ec7a1a0177ff4776d65c",
+          "remediation_sql": "-- PostgreSQL has no native TDE.\n-- Options: volume encryption (LUKS/EBS+KMS) or a distribution with TDE.\nSHOW data_directory; -- identify the volume to encrypt",
+          "effort_days": 3.0
+        },
+        {
+          "finding_id": "MNL-04-QTDB-TLS-001",
+          "db_id": "MNL-04",
+          "db_name": "Redis_IoT_Telemetry",
+          "engine": "Redis",
+          "rule_id": "QTDB-TLS-001",
+          "title": "Legacy TLS enabled (below 1.2)",
+          "severity": "high",
+          "cis_ref": "CIS Benchmark: Encryption in transit (minimum TLS 1.2)",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(h)"
+            ],
+            "DORA": [
+              "Art.9(4)(d)"
+            ],
+            "GDPR": [
+              "Art.32(1)(a)"
+            ],
+            "ISO27001": [
+              "A.8.24",
+              "A.8.20"
+            ]
+          },
+          "observed_value": "tls_version=TLSv1.0",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "053042ccf83db7b95dd52a0be89132b757ac0c604c0d8d08a31c21779d732479",
+          "remediation_sql": "# redis.conf\ntls-protocols \"TLSv1.2 TLSv1.3\"\ntls-port 6379\nport 0",
+          "effort_days": 1.0
+        },
+        {
+          "finding_id": "MNL-04-QTDB-ENC-002",
+          "db_id": "MNL-04",
+          "db_name": "Redis_IoT_Telemetry",
+          "engine": "Redis",
+          "rule_id": "QTDB-ENC-002",
+          "title": "Encryption at rest (TDE) disabled",
+          "severity": "high",
+          "cis_ref": "CIS Benchmark: Encryption at rest / TDE",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(h)"
+            ],
+            "DORA": [
+              "Art.9(4)(d)"
+            ],
+            "GDPR": [
+              "Art.32(1)(a)"
+            ],
+            "ISO27001": [
+              "A.8.24"
+            ]
+          },
+          "observed_value": "tde_enabled=False",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "28bbe8af8d863f715c51ad9e7ec0c5af50fb76b0ff9822e40afa2b832e29a1a8",
+          "remediation_sql": "-- Redis has no native encryption at rest: encrypt the volume and use TLS in transit.",
+          "effort_days": 3.0
+        },
+        {
+          "finding_id": "MNL-05-QTDB-ENC-002",
+          "db_id": "MNL-05",
+          "db_name": "PostgreSQL_Intellectual_Property",
+          "engine": "PostgreSQL",
+          "rule_id": "QTDB-ENC-002",
+          "title": "Encryption at rest (TDE) disabled",
+          "severity": "high",
+          "cis_ref": "CIS Benchmark: Encryption at rest / TDE",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(h)"
+            ],
+            "DORA": [
+              "Art.9(4)(d)"
+            ],
+            "GDPR": [
+              "Art.32(1)(a)"
+            ],
+            "ISO27001": [
+              "A.8.24"
+            ]
+          },
+          "observed_value": "tde_enabled=False",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "76a0d3102d47f535e1bb1c17f267fba98ce5671bb2894e6246196ff81ef09e4c",
+          "remediation_sql": "-- PostgreSQL has no native TDE.\n-- Options: volume encryption (LUKS/EBS+KMS) or a distribution with TDE.\nSHOW data_directory; -- identify the volume to encrypt",
+          "effort_days": 3.0
+        },
+        {
+          "finding_id": "MNL-05-QTDB-PRIV-005",
+          "db_id": "MNL-05",
+          "db_name": "PostgreSQL_Intellectual_Property",
+          "engine": "PostgreSQL",
+          "rule_id": "QTDB-PRIV-005",
+          "title": "Excessive privileges (SUPERUSER/DBA/sysadmin)",
+          "severity": "high",
+          "cis_ref": "CIS Benchmark: Authorization / least privilege",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(i)"
+            ],
+            "DORA": [
+              "Art.9(4)(c)"
+            ],
+            "GDPR": [
+              "Art.32(1)(b)"
+            ],
+            "ISO27001": [
+              "A.8.2",
+              "A.8.3"
+            ]
+          },
+          "observed_value": "excessive_privileges=True",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "5972fc78f1b45fb6e1b2e7d44cfe8be4ef954e897f6bc100df103c063ac9a1a0",
+          "remediation_sql": "SELECT rolname FROM pg_roles WHERE rolsuper AND rolname <> 'postgres';\nALTER ROLE <app_role> NOSUPERUSER NOCREATEDB NOCREATEROLE;\nREVOKE ALL ON SCHEMA public FROM PUBLIC;",
+          "effort_days": 1.0
+        },
+        {
+          "finding_id": "MNL-05-QTDB-AUTH-004",
+          "db_id": "MNL-05",
+          "db_name": "PostgreSQL_Intellectual_Property",
+          "engine": "PostgreSQL",
+          "rule_id": "QTDB-AUTH-004",
+          "title": "Weak password hashes (MD5/SHA-1/SCRAM-SHA-1)",
+          "severity": "medium",
+          "cis_ref": "CIS Benchmark: Authentication / password hashing",
+          "controls": {
+            "NIS2": [
+              "Art.21(2)(i)"
+            ],
+            "DORA": [
+              "Art.9(4)(d)"
+            ],
+            "GDPR": [
+              "Art.32(1)(b)"
+            ],
+            "ISO27001": [
+              "A.8.5"
+            ]
+          },
+          "observed_value": "weak_password_hashes=True",
+          "timestamp_utc": "2026-12-16T00:00:00+00:00",
+          "evidence_sha256": "045d25c48911fa3cc9cd34e93fc172eb86bbed5467ae9b5546053ce7f7f7d95c",
+          "remediation_sql": "ALTER SYSTEM SET password_encryption = 'scram-sha-256';\nSELECT pg_reload_conf();\n-- Reset legacy passwords (md5): ALTER ROLE <role> PASSWORD '<new_password>';",
+          "effort_days": 1.5
+        }
+      ],
+      "severity_counts": {
+        "critical": 1,
+        "high": 6,
+        "medium": 1,
+        "low": 0
+      },
+      "risk": {
+        "iterations": 10000,
+        "seed": 42,
+        "total_now": {
+          "p10": 9557889.07,
+          "p50": 13485351.34,
+          "p90": 18711898.41,
+          "mean": 13862166.66
+        },
+        "total_remediated": {
+          "p10": 1698339.53,
+          "p50": 2310167.78,
+          "p90": 3046270.38,
+          "mean": 2349271.95
+        },
+        "per_database": [
+          {
+            "db_id": "MNL-01",
+            "db_name": "SQLServer_ERP_Global",
+            "ale_p10": 1066403.51,
+            "ale_p50": 2130610.74,
+            "ale_p90": 3920957.02,
+            "ale_mean": 2345056.72,
+            "vulnerability": 0.2,
+            "lef_p50": 0.13
+          },
+          {
+            "db_id": "MNL-02",
+            "db_name": "PostgreSQL_Supply_Chain",
+            "ale_p10": 862676.72,
+            "ale_p50": 1693738.03,
+            "ale_p90": 3152679.45,
+            "ale_mean": 1874709.82,
+            "vulnerability": 0.2,
+            "lef_p50": 0.13
+          },
+          {
+            "db_id": "MNL-03",
+            "db_name": "Snowflake_CRM_Sales",
+            "ale_p10": 158996.4,
+            "ale_p50": 319744.12,
+            "ale_p90": 594668.46,
+            "ale_mean": 353823.98,
+            "vulnerability": 0.05,
+            "lef_p50": 0.03
+          },
+          {
+            "db_id": "MNL-04",
+            "db_name": "Redis_IoT_Telemetry",
+            "ale_p10": 1959690.76,
+            "ale_p50": 3827338.24,
+            "ale_p90": 7060840.91,
+            "ale_mean": 4236076.48,
+            "vulnerability": 0.6,
+            "lef_p50": 0.4
+          },
+          {
+            "db_id": "MNL-05",
+            "db_name": "PostgreSQL_Intellectual_Property",
+            "ale_p10": 2299448.45,
+            "ale_p50": 4580570.1,
+            "ale_p90": 8493923.78,
+            "ale_mean": 5052499.66,
+            "vulnerability": 0.43,
+            "lef_p50": 0.29
+          }
+        ],
+        "histogram": {
+          "edges_eur": [
+            0.0,
+            622547.75,
+            1245095.51,
+            1867643.26,
+            2490191.01,
+            3112738.77,
+            3735286.52,
+            4357834.27,
+            4980382.03,
+            5602929.78,
+            6225477.53,
+            6848025.29,
+            7470573.04,
+            8093120.8,
+            8715668.55,
+            9338216.3,
+            9960764.06,
+            10583311.81,
+            11205859.56,
+            11828407.32,
+            12450955.07,
+            13073502.82,
+            13696050.58,
+            14318598.33,
+            14941146.08,
+            15563693.84,
+            16186241.59,
+            16808789.34,
+            17431337.1,
+            18053884.85,
+            18676432.6,
+            19298980.36,
+            19921528.11,
+            20544075.86,
+            21166623.62,
+            21789171.37,
+            22411719.12,
+            23034266.88,
+            23656814.63,
+            24279362.39,
+            24901910.14
+          ],
+          "counts_now": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            2,
+            20,
+            36,
+            74,
+            147,
+            226,
+            347,
+            443,
+            534,
+            591,
+            665,
+            744,
+            707,
+            697,
+            663,
+            642,
+            570,
+            514,
+            432,
+            350,
+            318,
+            258,
+            238,
+            181,
+            144,
+            102,
+            91,
+            84,
+            44,
+            36,
+            32,
+            16
+          ],
+          "counts_remediated": [
+            0,
+            51,
+            1781,
+            4465,
+            2878,
+            725,
+            91,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "axis_truncated_at_percentile": 99.5,
+          "overflow_now": 50,
+          "overflow_remediated": 0,
+          "note": "Axis truncated at P99.5; overflow counts the iterations above the axis."
+        }
+      },
+      "investment_ranking": [
+        {
+          "db_id": "MNL-01",
+          "db_name": "SQLServer_ERP_Global",
+          "ale_p50": 2130610.74,
+          "ale_p50_rem": 532652.68,
+          "reduction_p50": 1597958.05,
+          "effort_days_total": 1.0,
+          "reduction_per_day": 1597958.05,
+          "residual_ale_p50": 2130610.74,
+          "has_hardening_findings": true,
+          "pq_status": "classical_vulnerable",
+          "mosca_at_risk_conservative": true
+        },
+        {
+          "db_id": "MNL-04",
+          "db_name": "Redis_IoT_Telemetry",
+          "ale_p50": 3827338.24,
+          "ale_p50_rem": 318944.85,
+          "reduction_p50": 3508393.39,
+          "effort_days_total": 4.5,
+          "reduction_per_day": 779642.97,
+          "residual_ale_p50": 3827338.24,
+          "has_hardening_findings": true,
+          "pq_status": "classical_vulnerable",
+          "mosca_at_risk_conservative": false
+        },
+        {
+          "db_id": "MNL-05",
+          "db_name": "PostgreSQL_Intellectual_Property",
+          "ale_p50": 4580570.1,
+          "ale_p50_rem": 532624.43,
+          "reduction_p50": 4047945.67,
+          "effort_days_total": 5.5,
+          "reduction_per_day": 735990.12,
+          "residual_ale_p50": 4580570.1,
+          "has_hardening_findings": true,
+          "pq_status": "classical_vulnerable",
+          "mosca_at_risk_conservative": true
+        },
+        {
+          "db_id": "MNL-02",
+          "db_name": "PostgreSQL_Supply_Chain",
+          "ale_p50": 1693738.03,
+          "ale_p50_rem": 423434.51,
+          "reduction_p50": 1270303.52,
+          "effort_days_total": 3.0,
+          "reduction_per_day": 423434.51,
+          "residual_ale_p50": 1693738.03,
+          "has_hardening_findings": true,
+          "pq_status": "classical_vulnerable",
+          "mosca_at_risk_conservative": false
+        },
+        {
+          "db_id": "MNL-03",
+          "db_name": "Snowflake_CRM_Sales",
+          "ale_p50": 319744.12,
+          "ale_p50_rem": 319744.12,
+          "reduction_p50": 0.0,
+          "effort_days_total": 0.0,
+          "reduction_per_day": 0.0,
+          "residual_ale_p50": 319744.12,
+          "has_hardening_findings": false,
+          "pq_status": "classical_vulnerable",
+          "mosca_at_risk_conservative": false
+        }
+      ],
+      "coverage": {
+        "organisation_pct": {
+          "NIS2": 60.0,
+          "DORA": 40.0,
+          "GDPR": 40.0,
+          "ISO27001": 66.7
+        },
+        "per_database": [
+          {
+            "db_id": "MNL-01",
+            "db_name": "SQLServer_ERP_Global",
+            "NIS2": 66.67,
+            "DORA": 50.0,
+            "GDPR": 50.0,
+            "ISO27001": 66.67
+          },
+          {
+            "db_id": "MNL-02",
+            "db_name": "PostgreSQL_Supply_Chain",
+            "NIS2": 66.67,
+            "DORA": 50.0,
+            "GDPR": 50.0,
+            "ISO27001": 83.33
+          },
+          {
+            "db_id": "MNL-03",
+            "db_name": "Snowflake_CRM_Sales",
+            "NIS2": 100.0,
+            "DORA": 100.0,
+            "GDPR": 100.0,
+            "ISO27001": 100.0
+          },
+          {
+            "db_id": "MNL-04",
+            "db_name": "Redis_IoT_Telemetry",
+            "NIS2": 33.33,
+            "DORA": 0.0,
+            "GDPR": 0.0,
+            "ISO27001": 50.0
+          },
+          {
+            "db_id": "MNL-05",
+            "db_name": "PostgreSQL_Intellectual_Property",
+            "NIS2": 33.33,
+            "DORA": 0.0,
+            "GDPR": 0.0,
+            "ISO27001": 33.33
+          }
+        ],
+        "verifiable_controls": {
+          "NIS2": 3,
+          "DORA": 2,
+          "GDPR": 2,
+          "ISO27001": 6
+        },
+        "note": "Coverage counts only the controls qtdb rules can verify; it is not formal compliance.",
+        "dora_applicability": "DORA applies to financial entities; for this profile the DORA mapping is indicative only, not an applicability claim."
+      },
+      "cbom": {
+        "bomFormat": "CycloneDX",
+        "specVersion": "1.6",
+        "serialNumber": "urn:uuid:e4cfe892-371e-54f3-8d51-d13c47e769f6",
+        "version": 1,
+        "metadata": {
+          "timestamp": "2026-12-16T00:00:00+00:00",
+          "tools": {
+            "components": [
+              {
+                "type": "application",
+                "name": "qtdb",
+                "version": "0.4.0"
+              }
+            ]
+          },
+          "properties": [
+            {
+              "name": "qtdb:data_label",
+              "value": "SIMULATED"
+            },
+            {
+              "name": "qtdb:profile",
+              "value": "Multinational & Logistics"
+            }
+          ]
+        },
+        "components": [
+          {
+            "type": "application",
+            "bom-ref": "db/MNL-01",
+            "name": "SQLServer_ERP_Global",
+            "description": "SQL Server database (simulated inventory asset)",
+            "properties": [
+              {
+                "name": "qtdb:retention_years_x",
+                "value": "10"
+              },
+              {
+                "name": "qtdb:migration_years_y",
+                "value": "4"
+              },
+              {
+                "name": "qtdb:pq_status",
+                "value": "classical_vulnerable"
+              }
+            ]
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/algo/MNL-01",
+            "name": "RSA-2048",
+            "cryptoProperties": {
+              "assetType": "algorithm",
+              "algorithmProperties": {
+                "primitive": "pke",
+                "parameterSetIdentifier": "2048",
+                "cryptoFunctions": [
+                  "encrypt",
+                  "decrypt"
+                ],
+                "nistQuantumSecurityLevel": 0
+              }
+            }
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/proto/MNL-01",
+            "name": "TLS 1.2",
+            "cryptoProperties": {
+              "assetType": "protocol",
+              "protocolProperties": {
+                "type": "tls",
+                "version": "1.2",
+                "cipherSuites": [
+                  {
+                    "name": "ECDHE-RSA-AES256-GCM-SHA384"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "application",
+            "bom-ref": "db/MNL-02",
+            "name": "PostgreSQL_Supply_Chain",
+            "description": "PostgreSQL database (simulated inventory asset)",
+            "properties": [
+              {
+                "name": "qtdb:retention_years_x",
+                "value": "8"
+              },
+              {
+                "name": "qtdb:migration_years_y",
+                "value": "2"
+              },
+              {
+                "name": "qtdb:pq_status",
+                "value": "classical_vulnerable"
+              }
+            ]
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/algo/MNL-02",
+            "name": "ECDSA-256",
+            "cryptoProperties": {
+              "assetType": "algorithm",
+              "algorithmProperties": {
+                "primitive": "signature",
+                "parameterSetIdentifier": "256",
+                "cryptoFunctions": [
+                  "sign",
+                  "verify"
+                ],
+                "nistQuantumSecurityLevel": 0,
+                "curve": "secp256r1"
+              }
+            }
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/proto/MNL-02",
+            "name": "TLS 1.3",
+            "cryptoProperties": {
+              "assetType": "protocol",
+              "protocolProperties": {
+                "type": "tls",
+                "version": "1.3",
+                "cipherSuites": [
+                  {
+                    "name": "TLS_AES_256_GCM_SHA384"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "application",
+            "bom-ref": "db/MNL-03",
+            "name": "Snowflake_CRM_Sales",
+            "description": "Snowflake database (simulated inventory asset)",
+            "properties": [
+              {
+                "name": "qtdb:retention_years_x",
+                "value": "7"
+              },
+              {
+                "name": "qtdb:migration_years_y",
+                "value": "2"
+              },
+              {
+                "name": "qtdb:pq_status",
+                "value": "classical_vulnerable"
+              }
+            ]
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/algo/MNL-03",
+            "name": "ECDSA-256",
+            "cryptoProperties": {
+              "assetType": "algorithm",
+              "algorithmProperties": {
+                "primitive": "signature",
+                "parameterSetIdentifier": "256",
+                "cryptoFunctions": [
+                  "sign",
+                  "verify"
+                ],
+                "nistQuantumSecurityLevel": 0,
+                "curve": "secp256r1"
+              }
+            }
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/proto/MNL-03",
+            "name": "TLS 1.3",
+            "cryptoProperties": {
+              "assetType": "protocol",
+              "protocolProperties": {
+                "type": "tls",
+                "version": "1.3",
+                "cipherSuites": [
+                  {
+                    "name": "TLS_AES_256_GCM_SHA384"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "application",
+            "bom-ref": "db/MNL-04",
+            "name": "Redis_IoT_Telemetry",
+            "description": "Redis database (simulated inventory asset)",
+            "properties": [
+              {
+                "name": "qtdb:retention_years_x",
+                "value": "3"
+              },
+              {
+                "name": "qtdb:migration_years_y",
+                "value": "1"
+              },
+              {
+                "name": "qtdb:pq_status",
+                "value": "classical_vulnerable"
+              }
+            ]
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/algo/MNL-04",
+            "name": "RSA-2048",
+            "cryptoProperties": {
+              "assetType": "algorithm",
+              "algorithmProperties": {
+                "primitive": "pke",
+                "parameterSetIdentifier": "2048",
+                "cryptoFunctions": [
+                  "encrypt",
+                  "decrypt"
+                ],
+                "nistQuantumSecurityLevel": 0
+              }
+            }
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/proto/MNL-04",
+            "name": "TLS 1.0",
+            "cryptoProperties": {
+              "assetType": "protocol",
+              "protocolProperties": {
+                "type": "tls",
+                "version": "1.0",
+                "cipherSuites": [
+                  {
+                    "name": "AES256-SHA"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "application",
+            "bom-ref": "db/MNL-05",
+            "name": "PostgreSQL_Intellectual_Property",
+            "description": "PostgreSQL database (simulated inventory asset)",
+            "properties": [
+              {
+                "name": "qtdb:retention_years_x",
+                "value": "25"
+              },
+              {
+                "name": "qtdb:migration_years_y",
+                "value": "3"
+              },
+              {
+                "name": "qtdb:pq_status",
+                "value": "classical_vulnerable"
+              }
+            ]
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/algo/MNL-05",
+            "name": "RSA-3072",
+            "cryptoProperties": {
+              "assetType": "algorithm",
+              "algorithmProperties": {
+                "primitive": "pke",
+                "parameterSetIdentifier": "3072",
+                "cryptoFunctions": [
+                  "encrypt",
+                  "decrypt"
+                ],
+                "nistQuantumSecurityLevel": 0
+              }
+            }
+          },
+          {
+            "type": "cryptographic-asset",
+            "bom-ref": "crypto/proto/MNL-05",
+            "name": "TLS 1.2",
+            "cryptoProperties": {
+              "assetType": "protocol",
+              "protocolProperties": {
+                "type": "tls",
+                "version": "1.2",
+                "cipherSuites": [
+                  {
+                    "name": "ECDHE-RSA-AES256-GCM-SHA384"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "dependencies": [
+          {
+            "ref": "db/MNL-01",
+            "dependsOn": [
+              "crypto/algo/MNL-01",
+              "crypto/proto/MNL-01"
+            ]
+          },
+          {
+            "ref": "db/MNL-02",
+            "dependsOn": [
+              "crypto/algo/MNL-02",
+              "crypto/proto/MNL-02"
+            ]
+          },
+          {
+            "ref": "db/MNL-03",
+            "dependsOn": [
+              "crypto/algo/MNL-03",
+              "crypto/proto/MNL-03"
+            ]
+          },
+          {
+            "ref": "db/MNL-04",
+            "dependsOn": [
+              "crypto/algo/MNL-04",
+              "crypto/proto/MNL-04"
+            ]
+          },
+          {
+            "ref": "db/MNL-05",
+            "dependsOn": [
+              "crypto/algo/MNL-05",
+              "crypto/proto/MNL-05"
+            ]
+          }
+        ]
+      },
+      "loss_distribution_fit": {
+        "family": "lognormal",
+        "ks_method": "descriptive; parameters estimated from the same sample, classical p-value not formally valid",
+        "ks_verdict": "lognormal not rejected at 5% (descriptive KS)",
+        "samples": 10000,
+        "shape_sigma": 0.25901,
+        "scale_eur": 13410212.2,
+        "ks_statistic": 0.012387,
+        "ks_pvalue": 0.092191,
+        "quantiles": {
+          "p10": {
+            "empirical_eur": 9557889.07,
+            "parametric_eur": 9622281.21
+          },
+          "p50": {
+            "empirical_eur": 13485351.34,
+            "parametric_eur": 13410212.2
+          },
+          "p90": {
+            "empirical_eur": 18711898.41,
+            "parametric_eur": 18689309.45
+          },
+          "p99": {
+            "empirical_eur": 23520447.56,
+            "parametric_eur": 24497345.33
+          }
+        },
+        "median_ci95_eur": [
+          13342306.38,
+          13478463.62
+        ],
+        "note": "Fit describes the simulated FAIR model output, not observed losses. KS is descriptive (parameters estimated from sample)."
+      }
+    }
+  ],
+  "data_engineering": {
+    "data_label": "SIMULATED",
+    "rows": 1000000,
+    "seed": 20261216,
+    "columns": 16,
+    "format": "Apache Parquet (Hive-partitioned by profile/severity)",
+    "compression": "zstd level 3",
+    "partitions": 9,
+    "parquet_bytes": 23501758,
+    "bytes_per_row": 23.5,
+    "stages": [
+      {
+        "stage": "generate (numpy->polars)",
+        "seconds": 3.6303,
+        "rows_per_second": 275457
+      },
+      {
+        "stage": "validate (pandera schema)",
+        "seconds": 0.826,
+        "rows_per_second": 1210624
+      },
+      {
+        "stage": "mask (sha256 pseudonyms)",
+        "seconds": 0.7061,
+        "rows_per_second": 1416236
+      },
+      {
+        "stage": "write (parquet zstd, partitioned)",
+        "seconds": 2.2719,
+        "rows_per_second": 440164
+      },
+      {
+        "stage": "manifest (sha256 chain, write)",
+        "seconds": 0.2509,
+        "rows_per_second": 3986003
+      },
+      {
+        "stage": "query (duckdb sql over parquet)",
+        "seconds": 1.1452,
+        "rows_per_second": 873199
+      },
+      {
+        "stage": "verify (sha256 manifest)",
+        "seconds": 0.0826,
+        "rows_per_second": 12104336
+      }
+    ],
+    "total_seconds": 8.913,
+    "total_rows_per_second": 112195,
+    "aggregates": {
+      "by_severity": [
+        {
+          "severity": "high",
+          "events": 670165,
+          "records_exposed": 19374604383
+        },
+        {
+          "severity": "medium",
+          "events": 249866,
+          "records_exposed": 7272482579
+        },
+        {
+          "severity": "critical",
+          "events": 79969,
+          "records_exposed": 2361344787
+        }
+      ],
+      "by_profile": [
+        {
+          "profile": "finance",
+          "events": 399859,
+          "databases": 19999,
+          "avg_criticality": 3.0
+        },
+        {
+          "profile": "healthcare",
+          "events": 350112,
+          "databases": 19999,
+          "avg_criticality": 3.001
+        },
+        {
+          "profile": "logistics",
+          "events": 250029,
+          "databases": 19999,
+          "avg_criticality": 3.0
+        }
+      ],
+      "mosca_at_risk_base_z15": 805864,
+      "pqc_events": 65538,
+      "legacy_tls_events": 179074,
+      "total_events": 1000000
+    },
+    "integrity": {
+      "algorithm": "sha256",
+      "manifest_sha256": "41b3fb604a6ed624de01fd0897797534797271afb24a47dba81ca9ff7924169d",
+      "verified": true
+    },
+    "stack": {
+      "python": "3.12.3",
+      "polars": "2.2.0",
+      "pyarrow": "26.0.1",
+      "duckdb": "2.0.1"
+    },
+    "note": "Measured on the machine that ran scripts/benchmark_data.py; simulated data, single-node, not a production claim."
+  },
+  "ml_stats": {
+    "anomaly_detection": {
+      "model": "IsolationForest(n_estimators=200)",
+      "seed": 20261216,
+      "features": [
+        "criticality",
+        "records_exposed_log10",
+        "retention_years_x",
+        "migration_years_y",
+        "key_size",
+        "severity_weight",
+        "tls_legacy",
+        "pqc_ready"
+      ],
+      "events_scored": 20000,
+      "contamination": 0.01,
+      "flagged": 200,
+      "top_anomalies": [
+        {
+          "event_id": 19331,
+          "profile": "healthcare",
+          "db_id": "HOSP-01909",
+          "severity": "critical",
+          "rule_id": "QTDB-NET-003",
+          "key_algorithm": "ML-KEM-768",
+          "tls_version": "TLSv1.3",
+          "criticality": 5,
+          "records_exposed": 480,
+          "anomaly_score": 0.676433
+        },
+        {
+          "event_id": 14221,
+          "profile": "healthcare",
+          "db_id": "HOSP-16283",
+          "severity": "critical",
+          "rule_id": "QTDB-NET-003",
+          "key_algorithm": "ML-DSA-65",
+          "tls_version": "TLSv1.3",
+          "criticality": 2,
+          "records_exposed": 580087,
+          "anomaly_score": 0.668805
+        },
+        {
+          "event_id": 550,
+          "profile": "finance",
+          "db_id": "FIN-08643",
+          "severity": "critical",
+          "rule_id": "QTDB-NET-003",
+          "key_algorithm": "ML-KEM-768",
+          "tls_version": "TLSv1.3",
+          "criticality": 5,
+          "records_exposed": 112011,
+          "anomaly_score": 0.666735
+        },
+        {
+          "event_id": 16708,
+          "profile": "logistics",
+          "db_id": "MNL-10989",
+          "severity": "critical",
+          "rule_id": "QTDB-NET-003",
+          "key_algorithm": "ML-DSA-65",
+          "tls_version": "TLSv1.3",
+          "criticality": 2,
+          "records_exposed": 43979,
+          "anomaly_score": 0.665723
+        },
+        {
+          "event_id": 1771,
+          "profile": "finance",
+          "db_id": "FIN-17810",
+          "severity": "critical",
+          "rule_id": "QTDB-NET-003",
+          "key_algorithm": "ML-DSA-65",
+          "tls_version": "TLSv1.3",
+          "criticality": 1,
+          "records_exposed": 25505,
+          "anomaly_score": 0.664411
+        },
+        {
+          "event_id": 15986,
+          "profile": "finance",
+          "db_id": "FIN-06790",
+          "severity": "medium",
+          "rule_id": "QTDB-AUTH-004",
+          "key_algorithm": "ML-DSA-65",
+          "tls_version": "TLSv1.3",
+          "criticality": 1,
+          "records_exposed": 127,
+          "anomaly_score": 0.663173
+        },
+        {
+          "event_id": 3089,
+          "profile": "healthcare",
+          "db_id": "HOSP-18021",
+          "severity": "critical",
+          "rule_id": "QTDB-NET-003",
+          "key_algorithm": "ML-DSA-65",
+          "tls_version": "TLSv1.3",
+          "criticality": 5,
+          "records_exposed": 216920,
+          "anomaly_score": 0.662978
+        },
+        {
+          "event_id": 8796,
+          "profile": "finance",
+          "db_id": "FIN-16918",
+          "severity": "critical",
+          "rule_id": "QTDB-NET-003",
+          "key_algorithm": "ML-DSA-65",
+          "tls_version": "TLSv1.3",
+          "criticality": 1,
+          "records_exposed": 88059,
+          "anomaly_score": 0.662869
+        },
+        {
+          "event_id": 8491,
+          "profile": "finance",
+          "db_id": "FIN-06748",
+          "severity": "critical",
+          "rule_id": "QTDB-NET-003",
+          "key_algorithm": "ML-DSA-65",
+          "tls_version": "TLSv1.3",
+          "criticality": 5,
+          "records_exposed": 248696,
+          "anomaly_score": 0.662174
+        },
+        {
+          "event_id": 11632,
+          "profile": "finance",
+          "db_id": "FIN-07783",
+          "severity": "medium",
+          "rule_id": "QTDB-AUTH-004",
+          "key_algorithm": "ML-DSA-65",
+          "tls_version": "TLSv1.3",
+          "criticality": 1,
+          "records_exposed": 67716,
+          "anomaly_score": 0.659666
+        }
+      ],
+      "note": "Exploration over simulated data; scores rank unusual combinations, they are not compromise probabilities."
+    },
+    "note": "SciPy lognormal fit per profile (loss_distribution_fit) and scikit-learn IsolationForest over 20,000 simulated events. Exploration over mock data, fixed seeds."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "data_label": "SIMULATED",
+  "rows": 1000000,
+  "seed": 20261216,
+  "columns": 16,
+  "format": "Apache Parquet (Hive-partitioned by profile/severity)",
+  "compression": "zstd level 3",
+  "partitions": 9,
+  "parquet_bytes": 23501758,
+  "bytes_per_row": 23.5,
+  "stages": [
+    {
+      "stage": "generate (numpy->polars)",
+      "seconds": 3.6303,
+      "rows_per_second": 275457
+    },
+    {
+      "stage": "validate (pandera schema)",
+      "seconds": 0.826,
+      "rows_per_second": 1210624
+    },
+    {
+      "stage": "mask (sha256 pseudonyms)",
+      "seconds": 0.7061,
+      "rows_per_second": 1416236
+    },
+    {
+      "stage": "write (parquet zstd, partitioned)",
+      "seconds": 2.2719,
+      "rows_per_second": 440164
+    },
+    {
+      "stage": "manifest (sha256 chain, write)",
+      "seconds": 0.2509,
+      "rows_per_second": 3986003
+    },
+    {
+      "stage": "query (duckdb sql over parquet)",
+      "seconds": 1.1452,
+      "rows_per_second": 873199
+    },
+    {
+      "stage": "verify (sha256 manifest)",
+      "seconds": 0.0826,
+      "rows_per_second": 12104336
+    }
+  ],
+  "total_seconds": 8.913,
+  "total_rows_per_second": 112195,
+  "aggregates": {
+    "by_severity": [
+      {
+        "severity": "high",
+        "events": 670165,
+        "records_exposed": 19374604383
+      },
+      {
+        "severity": "medium",
+        "events": 249866,
+        "records_exposed": 7272482579
+      },
+      {
+        "severity": "critical",
+        "events": 79969,
+        "records_exposed": 2361344787
+      }
+    ],
+    "by_profile": [
+      {
+        "profile": "finance",
+        "events": 399859,
+        "databases": 19999,
+        "avg_criticality": 3.0
+      },
+      {
+        "profile": "healthcare",
+        "events": 350112,
+        "databases": 19999,
+        "avg_criticality": 3.001
+      },
+      {
+        "profile": "logistics",
+        "events": 250029,
+        "databases": 19999,
+        "avg_criticality": 3.0
+      }
+    ],
+    "mosca_at_risk_base_z15": 805864,
+    "pqc_events": 65538,
+    "legacy_tls_events": 179074,
+    "total_events": 1000000
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "manifest_sha256": "41b3fb604a6ed624de01fd0897797534797271afb24a47dba81ca9ff7924169d",
+    "verified": true
+  },
+  "stack": {
+    "python": "3.12.3",
+    "polars": "2.2.0",
+    "pyarrow": "26.0.1",
+    "duckdb": "2.0.1"
+  },
+  "note": "Measured on the machine that ran scripts/benchmark_data.py; simulated data, single-node, not a production claim."
+}

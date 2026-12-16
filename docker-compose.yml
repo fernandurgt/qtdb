@@ -1,0 +1,41 @@
+# qtdb polyglot stack.
+# The Python core is a batch pipeline (not a long-running service): it
+# generates frontend/public/snapshot.json + benchmark.json, which the Java
+# API serves read-only and the React frontend renders.
+# Regenerate artefacts before/after data changes:
+#   python scripts/benchmark_data.py --rows 1000000
+#   python scripts/generate_snapshot.py
+#
+# Hardening: both containers run with a read-only root filesystem,
+# cap_drop ALL and no-new-privileges. The only writable paths are small
+# tmpfs mounts (noexec/nosuid/nodev) for runtime temp files:
+#   api — Tomcat/Spring Boot creates its temp dir under /tmp.
+#   web — nginx-unprivileged keeps pid + temp paths under /tmp.
+services:
+  api:
+    build: ./backend
+    environment:
+      QTDB_SNAPSHOT_PATH: /data/snapshot.json
+      QTDB_BENCHMARK_PATH: /data/benchmark.json
+      QTDB_CORS_ORIGINS: ${QTDB_CORS_ORIGINS:-http://localhost:5173}
+    volumes:
+      - ./frontend/public/snapshot.json:/data/snapshot.json:ro
+      - ./benchmark.json:/data/benchmark.json:ro
+    ports:
+      - "8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
+  web:
+    build: ./frontend
+    ports:
+      - "5173:8080"
+    depends_on: [api]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
