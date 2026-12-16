@@ -21,7 +21,9 @@ frontend/dist/
 *.key
 
 # Generated data lake (regenerate with scripts/benchmark_data.py)
-data/
+# Anchored to the repo root only: a bare `data/` would also ignore the
+# qtdb/data/ Python package and break CI imports (qtdb.data).
+/data/
 
 # Java
 backend/target/

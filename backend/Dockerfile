@@ -2,9 +2,12 @@
 FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /build
 COPY pom.xml .
-RUN mvn -q -B dependency:go-offline
 COPY src ./src
-RUN mvn -q -B -DskipTests package
+# No `dependency:go-offline`: it resolves the dependency plugin's own
+# transitive tree and failed on Maven Central in CI. `package` resolves
+# exactly what the build needs; the BuildKit cache mount keeps ~/.m2
+# warm between rebuilds without a separate offline step.
+RUN --mount=type=cache,target=/root/.m2 mvn -q -B -DskipTests package
 
 FROM eclipse-temurin:21-jre-alpine
 RUN addgroup -S qtdb && adduser -S qtdb -G qtdb

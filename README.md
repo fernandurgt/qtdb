@@ -1,6 +1,13 @@
 # qtdb
 
+[![CI](https://github.com/fernandurgt/qtdb/actions/workflows/ci.yml/badge.svg)](https://github.com/fernandurgt/qtdb/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Data resilience, cryptographic inventory and post-quantum readiness — priced in euros.**
+
+Test suite: 57 pytest tests (Python core, data layer, ML/stats, snapshot
+contract) + 6 JUnit/MockMvc tests (Java API), run in CI together with the
+frontend build and a Docker Compose smoke test.
 
 qtdb answers three questions for a database estate, in one place:
 
@@ -118,8 +125,8 @@ docker compose up --build   # API :8080, web :5173
 
 The dashboard consumes the Java API (`/api/profiles/{slug}`) when it is
 reachable (local/Docker stack, badge shows `source: Java API`) and falls
-back to the static snapshot otherwise, so the GitHub Pages demo works
-with no backend (`source: snapshot`).
+back to the static snapshot otherwise, so the built frontend also works
+standalone with no backend (`source: snapshot`).
 
 SBOM scope: `sbom.cdx.json` covers the direct, pinned Python dependencies
 in `requirements.txt` only — not transitive dependencies, not the
@@ -140,10 +147,15 @@ ecosystem compatibility; Polars remains the scale path.
 ### Python core + tests
 
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python -m venv .venv
+source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt -r requirements-dev.txt
-python -m pytest -q
+python -m pytest -q              # 57 tests
 ```
+
+> **Windows PowerShell 5.1 note:** `&&` is not a valid statement separator
+> there — run one command per line (or use `;` between commands). The Java
+> suite is separate: `cd backend`, then `mvn test` (6 JUnit/MockMvc tests).
 
 ### Regenerate the frontend snapshot
 
@@ -161,8 +173,8 @@ npm run dev        # development server
 npm run build      # production build into frontend/dist/
 ```
 
-The build uses a relative base path, so `frontend/dist/` can be served from a
-GitHub Pages project path as-is.
+The build uses a relative base path, so `frontend/dist/` can be served from
+any static path as-is.
 
 ### Data-engineering benchmark (scale, measured)
 
